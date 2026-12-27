@@ -90,7 +90,7 @@ def parse_date(raw):
         return email.utils.parsedate_to_datetime(raw)
 
 def read(s,now):
-    report=dict(name=s['name'],tier=s['tier'],category=s['category'],parser=s['parser'],url=s['url'],recent=0,parsed=0)
+    report=dict(name=s['name'],tier=s['tier'],category=s['category'],parser=s['parser'],url=s['url'],recent=0,parsed=0,rawCount=0,invalid=0,expired=0,future=0,undatedTime=0)
     rows=[]
     try:
         if s['parser']=='youtube':
@@ -103,28 +103,39 @@ def read(s,now):
             for image in re.findall(r'<media:thumbnail url="(https://i[0-9]*\.ytimg\.com/vi/[\w-]{11}/hqdefault\.jpg)"',raw):
                 thumbnails[image.split('/')[-2]]=image
         for stamp,title,detail,link in entries(s,raw):
+            report['rawCount']+=1
             try:
                 date=parse_date(stamp)
-                if not date.tzinfo or not link.startswith('https://') or host(link) not in [host(s['url']),*s.get('hosts',[])]:
-                    continue
-            except (ValueError,TypeError,OverflowError):
+                if not (clean(title) and date.tzinfo and link.startswith('https://') and host(link) in [host(s['url']),*s.get('hosts',[])]):
+                    raise ValueError('invalid entry')
+            except (ValueError,TypeError,OverflowError,AttributeError):
+                report['invalid']+=1
                 continue
             report['parsed']+=1
-            if not 0<=(now-date).total_seconds()<7*86400:
+            precise=len(stamp)>10
+            if date>now:
+                report['future']+=1
                 continue
+            if now-date>=dt.timedelta(days=7):
+                report['expired']+=1
+                continue
+            if not precise:
+                report['undatedTime']+=1
             if s['parser']=='aes' and 'TOUR' in title and not detail:
                 try:
                     detail=get(link)
                 except Exception as exc:
                     report['warning']='详情失败 '+reason(exc)
             video=url.parse_qs(url.urlsplit(link).query).get('v',[link.split('/')[-1]])[0]
-            rows.append(dict(image=thumbnails.get(video),source=s['name'],tier=s['tier'],category=s['category'],date=date.date().isoformat(),
+            rows.append(dict(published=date.astimezone(TZ).isoformat() if precise else None,image=thumbnails.get(video),source=s['name'],tier=s['tier'],category=s['category'],date=date.date().isoformat(),
                              raw=clean(title)[:400],detail=clean(detail)[:3500],url=link,at=now.isoformat(timespec='minutes')))
         report['recent']=len(rows)
         if not report['parsed']:
             report['error']='无可验证日期和同域链接'
     except Exception as exc:
         report['error']=reason(exc)
+    report['recent']=len(rows)
+    report['state']='失败' if report.get('error') else '七日无有效条目' if not rows else '有候选'
     return rows,report
 
 def reason(exc):

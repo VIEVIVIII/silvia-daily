@@ -60,7 +60,7 @@ def rules(r):
             num=next(filter(None,season.groups()))
             if date:facts['开播日']=date[0]
             if not date and not check('promo video|预告'):return
-            return story('season'+name+num,f'《{name}》动画第 {num} 季公布播出信息' if date else f'《{name}》第 {num} 季发布动画预告',
+            return story('season'+name+num+('schedule'+date[0] if date else 'promo'+r['date']),f'《{name}》动画第 {num} 季公布播出信息' if date else f'《{name}》第 {num} 季发布动画预告',
                          f'{n} 公布的开播日期为{date[0]}。'+('播放平台包括东京电视台系列频道。' if 'テレ東系列' in t else '播出安排包括朝日电视台系列频道。' if 'テレビ朝日系' in t else '') if date else f'{n} 报道了这部动画新一季的宣传片。')
         for rx,event in [('新連載|新连载','开始连载'),('連載再開|复刊','恢复连载'),('休載|休刊','暂停连载'),('完結決定|連載終了','公布完结安排'),('劇場版制作決定','确认制作剧场版'),('アニメ化決定','确认动画化')]:
             if check(rx):
@@ -95,7 +95,7 @@ def rules(r):
             if check('now playing in theaters|now playing in cinemas|正在上映') and r['tier']=='official':
                 return story(work+'theaters',f'《{work}》公布院线上映消息',f'{n} 在影片宣传中标明该片已在影院上映。各地档期以当地院线为准。')
             if check('trailer|teaser|预告') and not check('reaction|breakdown|解析'):
-                return story(work+'trailer'+(check(r'(?:trailer|teaser) #?\d+')[0] if check(r'(?:trailer|teaser) #?\d+') else ''),f'《{work}》公布新预告',f'{n} 发布了《{work}》的'+('先导预告。' if check('teaser') else '预告片信息。'))
+                return story(work+'trailer'+r['date']+(check(r'(?:trailer|teaser) #?\d+')[0] if check(r'(?:trailer|teaser) #?\d+') else ''),f'《{work}》公布新预告',f'{n} 发布了《{work}》的'+('先导预告。' if check('teaser') else '预告片信息。'))
     if c=='音乐':
         artist=found(t+' '+n,list(ALIASES)[11:17])
         track=check(r"['‘《『“]([^’'》』”]{1,45})[’'》』”]")
@@ -110,7 +110,21 @@ def rules(r):
             if teams:
                 match=teams[1]+' 对阵 '+teams[2]
                 return story(match+event[0]+r['date'],event[0]+' 赛事更新：'+match,n+' 公布了这场比赛的'+('集锦。' if check('highlights|하이라이트') else '决赛信息。'))
+    if c=='人工智能' and 'AI 眼镜' in t and '网上零售额' in t:
+        m=re.search(r'(\d+) 月至 (\d+) 月.{0,32}智能穿戴产品网上零售额同比增长 ([\d.]+%)，.{0,25}AI 眼镜增长 ([\d.]+%)',d)
+        if m and '商务部' in d:
+            return story('wearables'+r['date'][:4]+m[1]+'to'+m[2],f'中国 {m[1]} 至 {m[2]} 月 AI 眼镜网上零售额同比增长 {m[4]}',
+                         f'据{n}转述的商务部监测数据，同期重点平台智能穿戴产品整体网上零售额增长 {m[3]}，AI 眼镜增幅为 {m[4]}。')
     if c=='世界':
+        profits=re.search(r'中国(\d+)月工业企业利润增速降至([\d.]+%)，远低于(\d+)月的([\d.]+%)',d)
+        if profits and '工业利润' in t:
+            return story('cnprofits'+r['date'][:4]+profits[1],f'中国 {profits[1]} 月工业企业利润增速放缓至 {profits[2]}',
+                         f'据{n}报道，{profits[3]} 月增速为 {profits[4]}，到 {profits[1]} 月回落至 {profits[2]}。')
+        quake=check(r'^(.{2,10})发生(\d(?:\.\d)?)级地震')
+        if quake and '震源深度' in d and float(quake[2])>=5:
+            depth=re.search(r'震源深度\s*(\d+)\s*(千米|公里)',d)
+            if depth:
+                return story(quake[1]+r['date']+quake[2],quake[1]+'发生地震，震级为 '+quake[2]+' 级',f'{n}报道，震源深度为 {depth[1]} 公里。')
         appeal=check(r'^联合国呼吁筹集([\d.]+亿美元) 向(.+?)(\d+万人)提供援助')
         if appeal:
             return story(norm(t),f'联合国为{appeal[2]}寻求{appeal[1]}援助资金',f'联合国计划向{appeal[2]}的{appeal[3]}提供援助，筹款目标为{appeal[1]}。')
@@ -143,7 +157,7 @@ def edit(r):
         result['facts']={}
         result['title']='待核实｜'+draft['title'].replace('公布','或公布').replace('发布','或发布')
         result['summary']='以下为未获确认的消息，不能视为公告。'+draft['summary']
-    result.update(event=digest(r['category']+norm(draft['event'])),category=r['category'],method='编辑编译' if verified else '规则整理',
+    result.update(published=r.get('published'),event=digest(r['category']+norm(draft['event'])),category=r['category'],method='编辑编译' if verified else '规则整理',
                   date=r['date'],collected=r['at'],source=r['source'],url=r['url'],status=label,
-                  sources=[dict(name=r['source'],image=r.get('image'),url=r['url'],date=r['date'],status=label,collected=r['at'])])
+                  sources=[dict(published=r.get('published'),name=r['source'],image=r.get('image'),url=r['url'],date=r['date'],status=label,collected=r['at'])])
     return result

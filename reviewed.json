@@ -116,5 +116,40 @@
       "比例": "1/6"
     },
     "event": "inart-trinity-16"
+  },
+  "6e518ce323b982cdc104d8ea": {
+    "url": "https://www.dw.com/zh/前十个月台湾对美出口超过中国，美对台逆差突破1980亿美元/a-80300660?maca=chi-rss-chi-all-1127-rdf",
+    "title": "美国前十个月自台湾进口商品额超过自中国大陆进口额",
+    "summary": "德国之声援引美国人口普查局数据称，前十个月美国从台湾进口商品超过 2,480 亿美元，从中国大陆进口超过 2,470 亿美元。",
+    "event": "copy-6e518ce323b982cdc104d8ea",
+    "facts": {}
+  },
+  "c70ebe429351539c621ad3fb": {
+    "url": "https://www.dw.com/zh/日本新财年预算升至151-7万亿日元-历史上最高/a-80288163?maca=chi-rss-chi-all-1127-rdf",
+    "title": "日本拟将下一财年预算增至 151.7 万亿日元",
+    "summary": "日本首相高市早苗表示，新财年将从 2027 年 4 月开始。德国之声报道，本财年预算为 122.3 万亿日元，偿债和防务支出是预算上升的主要原因。",
+    "event": "copy-c70ebe429351539c621ad3fb",
+    "facts": {}
+  },
+  "58365a3785c217ce4b6764d3": {
+    "url": "https://www.ithome.com/1/048/220.htm",
+    "title": "欧盟官员呼吁加快自主 AI 模型研发",
+    "summary": "据 IT之家转引《金融时报》报道，欧盟委员会执行副主席亨娜·维尔库宁在 11 月的采访中表示，欧洲需加快研发，避免完全依赖欧盟以外的模型。",
+    "event": "copy-58365a3785c217ce4b6764d3",
+    "facts": {}
+  },
+  "fe68f145c49fb6c409adf494": {
+    "url": "https://www.ithome.com/1/048/214.htm",
+    "title": "微软推进 Windows 智能体隔离机制",
+    "summary": "据 IT之家转引 Windows Latest，Windows 负责人帕万·达武卢里称，微软正通过容器隔离可持续运行的智能体，并限制智能体自行修改运行规则。",
+    "event": "copy-fe68f145c49fb6c409adf494",
+    "facts": {}
+  },
+  "92e8cf49a7887dab0795a9a3": {
+    "url": "https://news.un.org/feed/view/zh/story/2026/12/1143400",
+    "title": "世界气象组织预计厄尔尼诺将在 2027 年 1 月前后达到峰值",
+    "summary": "季节性预报预计，此后厄尔尼诺会逐步减弱，但多个地区在 2027 年仍面临干旱、高温或洪涝风险。",
+    "event": "copy-92e8cf49a7887dab0795a9a3",
+    "facts": {}
   }
 }

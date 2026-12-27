@@ -1,8 +1,225 @@
 {
- "version": "1.1",
- "checked": "2026-12-27T20:38+08:00",
+ "version": "1.1.1",
+ "checked": "2026-12-27T22:42:27+08:00",
  "slot": "2026-12-27-pm",
  "issues": [
+  {
+   "id": "2026-12-27-pm",
+   "version": "1.1.1",
+   "items": [
+    {
+     "url": "https://www.ithome.com/1/048/220.htm",
+     "title": "欧盟官员呼吁加快自主 AI 模型研发",
+     "summary": "据 IT之家转引《金融时报》报道，欧盟委员会执行副主席亨娜·维尔库宁在 11 月的采访中表示，欧洲需加快研发，避免完全依赖欧盟以外的模型。",
+     "event": "515c4d6285ca97e5bf458033",
+     "facts": {},
+     "published": "2026-12-27T19:08:55+08:00",
+     "category": "人工智能",
+     "method": "编辑编译",
+     "date": "2026-12-27",
+     "collected": "2026-12-27T22:42+08:00",
+     "source": "IT之家",
+     "status": "媒体报道",
+     "sources": [
+      {
+       "published": "2026-12-27T19:08:55+08:00",
+       "name": "IT之家",
+       "image": null,
+       "url": "https://www.ithome.com/1/048/220.htm",
+       "date": "2026-12-27",
+       "status": "媒体报道",
+       "collected": "2026-12-27T22:42+08:00"
+      }
+     ],
+     "section": "new"
+    },
+    {
+     "url": "https://www.dw.com/zh/前十个月台湾对美出口超过中国，美对台逆差突破1980亿美元/a-80300660?maca=chi-rss-chi-all-1127-rdf",
+     "title": "美国前十个月自台湾进口商品额超过自中国大陆进口额",
+     "summary": "德国之声援引美国人口普查局数据称，前十个月美国从台湾进口商品超过 2,480 亿美元，从中国大陆进口超过 2,470 亿美元。",
+     "event": "853fef92bbcd420fc0838c47",
+     "facts": {},
+     "published": "2026-12-27T18:38:00+08:00",
+     "category": "世界",
+     "method": "编辑编译",
+     "date": "2026-12-27",
+     "collected": "2026-12-27T22:42+08:00",
+     "source": "德国之声",
+     "status": "媒体报道",
+     "sources": [
+      {
+       "published": "2026-12-27T18:38:00+08:00",
+       "name": "德国之声",
+       "image": null,
+       "url": "https://www.dw.com/zh/前十个月台湾对美出口超过中国，美对台逆差突破1980亿美元/a-80300660?maca=chi-rss-chi-all-1127-rdf",
+       "date": "2026-12-27",
+       "status": "媒体报道",
+       "collected": "2026-12-27T22:42+08:00"
+      }
+     ],
+     "section": "new"
+    },
+    {
+     "url": "https://www.ithome.com/1/048/214.htm",
+     "title": "微软推进 Windows 智能体隔离机制",
+     "summary": "据 IT之家转引 Windows Latest，Windows 负责人帕万·达武卢里称，微软正通过容器隔离可持续运行的智能体，并限制智能体自行修改运行规则。",
+     "event": "b5acf5737d635f7064267bad",
+     "facts": {},
+     "published": "2026-12-27T18:21:40+08:00",
+     "category": "人工智能",
+     "method": "编辑编译",
+     "date": "2026-12-27",
+     "collected": "2026-12-27T22:42+08:00",
+     "source": "IT之家",
+     "status": "媒体报道",
+     "sources": [
+      {
+       "published": "2026-12-27T18:21:40+08:00",
+       "name": "IT之家",
+       "image": null,
+       "url": "https://www.ithome.com/1/048/214.htm",
+       "date": "2026-12-27",
+       "status": "媒体报道",
+       "collected": "2026-12-27T22:42+08:00"
+      }
+     ],
+     "section": "new"
+    },
+    {
+     "event": "9873b7d21412a584063aec10",
+     "title": "中国 11 月工业企业利润增速放缓至 4.9%",
+     "summary": "据德国之声报道，10 月增速为 20.1%，到 11 月回落至 4.9%。",
+     "facts": {},
+     "published": "2026-12-27T18:17:00+08:00",
+     "category": "世界",
+     "method": "规则整理",
+     "date": "2026-12-27",
+     "collected": "2026-12-27T22:42+08:00",
+     "source": "德国之声",
+     "url": "https://www.dw.com/zh/中国11月工业利润增速骤降：电子业利润翻倍，汽车业下滑28-5/a-80300566?maca=chi-rss-chi-all-1127-rdf",
+     "status": "媒体报道",
+     "sources": [
+      {
+       "published": "2026-12-27T18:17:00+08:00",
+       "name": "德国之声",
+       "image": null,
+       "url": "https://www.dw.com/zh/中国11月工业利润增速骤降：电子业利润翻倍，汽车业下滑28-5/a-80300566?maca=chi-rss-chi-all-1127-rdf",
+       "date": "2026-12-27",
+       "status": "媒体报道",
+       "collected": "2026-12-27T22:42+08:00"
+      }
+     ],
+     "section": "new"
+    },
+    {
+     "url": "https://www.dw.com/zh/日本新财年预算升至151-7万亿日元-历史上最高/a-80288163?maca=chi-rss-chi-all-1127-rdf",
+     "title": "日本拟将下一财年预算增至 151.7 万亿日元",
+     "summary": "日本首相高市早苗表示，新财年将从 2027 年 4 月开始。德国之声报道，本财年预算为 122.3 万亿日元，偿债和防务支出是预算上升的主要原因。",
+     "event": "79d9bd9651658c7c1176ecd4",
+     "facts": {},
+     "published": "2026-12-27T16:21:00+08:00",
+     "category": "世界",
+     "method": "编辑编译",
+     "date": "2026-12-27",
+     "collected": "2026-12-27T22:42+08:00",
+     "source": "德国之声",
+     "status": "媒体报道",
+     "sources": [
+      {
+       "published": "2026-12-27T16:21:00+08:00",
+       "name": "德国之声",
+       "image": null,
+       "url": "https://www.dw.com/zh/日本新财年预算升至151-7万亿日元-历史上最高/a-80288163?maca=chi-rss-chi-all-1127-rdf",
+       "date": "2026-12-27",
+       "status": "媒体报道",
+       "collected": "2026-12-27T22:42+08:00"
+      }
+     ],
+     "section": "new"
+    },
+    {
+     "event": "57af1d8dc0ec7026419ae132",
+     "title": "中国 1 至 11 月 AI 眼镜网上零售额同比增长 83.3%",
+     "summary": "据IT之家转述的商务部监测数据，同期重点平台智能穿戴产品整体网上零售额增长 14.5%，AI 眼镜增幅为 83.3%。",
+     "facts": {},
+     "published": "2026-12-27T15:53:31+08:00",
+     "category": "人工智能",
+     "method": "规则整理",
+     "date": "2026-12-27",
+     "collected": "2026-12-27T22:42+08:00",
+     "source": "IT之家",
+     "url": "https://www.ithome.com/1/048/175.htm",
+     "status": "媒体报道",
+     "sources": [
+      {
+       "published": "2026-12-27T15:53:31+08:00",
+       "name": "IT之家",
+       "image": null,
+       "url": "https://www.ithome.com/1/048/175.htm",
+       "date": "2026-12-27",
+       "status": "媒体报道",
+       "collected": "2026-12-27T22:42+08:00"
+      }
+     ],
+     "section": "new"
+    },
+    {
+     "url": "https://news.un.org/feed/view/zh/story/2026/12/1143400",
+     "title": "世界气象组织预计厄尔尼诺将在 2027 年 1 月前后达到峰值",
+     "summary": "季节性预报预计，此后厄尔尼诺会逐步减弱，但多个地区在 2027 年仍面临干旱、高温或洪涝风险。",
+     "event": "9a56c94c62a0ab913cd3296d",
+     "facts": {},
+     "published": "2026-12-22T20:00:00+08:00",
+     "category": "世界",
+     "method": "编辑编译",
+     "date": "2026-12-22",
+     "collected": "2026-12-27T22:42+08:00",
+     "source": "联合国新闻",
+     "status": "官方发布",
+     "sources": [
+      {
+       "published": "2026-12-22T20:00:00+08:00",
+       "name": "联合国新闻",
+       "image": null,
+       "url": "https://news.un.org/feed/view/zh/story/2026/12/1143400",
+       "date": "2026-12-22",
+       "status": "官方发布",
+       "collected": "2026-12-27T22:42+08:00"
+      }
+     ],
+     "section": "supplement"
+    }
+   ],
+   "start": "2026-12-27T10:30:00+08:00",
+   "cutoff": "2026-12-27T22:42:27+08:00",
+   "publishedAt": "2026-12-27T22:42:27+08:00",
+   "mode": "手动补发",
+   "status": "已出版 · 有新增",
+   "log": {
+    "slot": "2026-12-27-pm",
+    "at": "2026-12-27T22:42:27+08:00",
+    "status": "已出版 · 有新增",
+    "mode": "手动补发",
+    "raw": 3316,
+    "invalid": 0,
+    "parsed": 3316,
+    "expired": 2597,
+    "future": 0,
+    "recent": 719,
+    "keywordRejected": 504,
+    "ruleRejected": 188,
+    "editErrors": 0,
+    "valid": 27,
+    "duplicates": 20,
+    "merged": 0,
+    "limited": 0,
+    "added": 7,
+    "fresh": 6,
+    "supplement": 1,
+    "printed": 7,
+    "failed": 0
+   }
+  },
   {
    "id": "2026-12-27-am",
    "version": "1.1",
@@ -484,7 +701,8 @@
       }
      ]
     }
-   ]
+   ],
+   "cutoff": "2026-12-27T10:30:00+08:00"
   },
   {
    "id": "2026-12-27-am",
@@ -708,9 +926,6 @@
    ]
   }
  ],
- "empty": true,
- "failed": [
-  "Toyark"
- ],
+ "failed": [],
  "total": 49
 }

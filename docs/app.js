@@ -55,18 +55,23 @@ function render(){
   }
   const stale=db.checked&&Date.now()-Date.parse(db.checked)>13*3600000
   $('status').textContent=[missing,offline||!navigator.onLine?'离线或网络异常 · 使用缓存':'',
-    stale?'更新可能延迟':'',db.checked?'采集于 '+db.checked.slice(0,16).replace('T',' ')+' 北京时间':'未能取报，请联网刷新',
+    stale?'更新可能延迟':'',db.checked?'最近采集 '+db.checked.slice(0,16).replace('T',' ')+' 北京时间':'未能取报，请联网刷新',
     db.failed?.length?db.failed.length+'/'+db.total+' 路采集失败，详见记录':'',
-    db.version?'近七日选报，日期见各原文':'',
-    db.empty?'本期暂无更新，保留上期':''].filter(Boolean).join('　·　')
+    !book&&issue?.log?issue.mode+' · '+(issue.status==='已出版 · 有新增'?'已出版':issue.status)+' · 新增 '+issue.log.fresh+' 篇 · 七日补充 '+issue.log.supplement+' 篇':'',
+    !book&&issue?.start?'本期窗口 '+issue.start.slice(5,16).replace('T',' ')+' 至 '+issue.cutoff.slice(5,16).replace('T',' '):''].filter(Boolean).join('　·　')
   $('heading').textContent=book?'我的收藏':category==='全部'?'本期要闻':category==='收藏'?'模玩':category
   $('count').textContent=list.length+' 篇'
   const box=$('stories');box.replaceChildren()
   list.forEach((a,i)=>{
+    if(!book&&a.section==='supplement'&&list[i-1]?.section!=='supplement'){
+      const divider=node(box,'h3','七日补充 · 非本期新增')
+      divider.className='supplement'
+    }
     const item=node(box,'article')
+    item.dataset.section=a.section||'archive'
     const meta=node(item,'div');meta.className='meta'
     node(meta,'span',String(i+1).padStart(2,'0')+'　/　'+(a.category==='收藏'?'模玩':a.category))
-    node(meta,'span',a.status?a.status+'　·　'+a.method:'V1.0 存档')
+    node(meta,'span',(a.section==='supplement'?'七日补充 · ':a.section==='new'?'本期新增 · ':'')+(a.status?a.status+' · '+a.method:'V1.0 存档'))
     const b=node(meta,'button')
     const has=saved.some(x=>same(x,a))
     press(b,has);b.setAttribute('aria-label',(has?'取消收藏':'收藏')+a.title)
@@ -84,7 +89,7 @@ function render(){
         facts.forEach(([k,v])=>{node(dl,'dt',k);node(dl,'dd',v)})
       }
       const box=node(item,'div');box.className='by'
-      node(box,'div','最早来源 '+a.date+'　·　采集 '+a.collected.slice(0,16).replace('T',' ')+' 北京时间')
+      node(box,'div',(a.published?'原发 '+a.published.slice(0,16).replace('T',' '):'最早来源 '+a.date)+'　·　采集 '+a.collected.slice(0,16).replace('T',' ')+' 北京时间')
       a.sources.forEach(s=>{
         const line=node(box,'div')
         link(line,s,s.name+' ↗')
@@ -97,7 +102,7 @@ function render(){
     node(by,'span',a.date.slice(0,10)+'　')
     link(by,a,a.source+(a.via?' · 经 Google 新闻':'')+' ↗')
   })
-  $('end').textContent=list.length?'—　'+(book?'收藏已读完':'本期读毕')+'，谢谢阅读。　—':book?'这里暂无收藏。':'本栏目暂无报道。'
+  $('end').textContent=list.length?'—　'+(book?'收藏已读完':'本期读毕')+'，谢谢阅读。　—':book?'这里暂无收藏。':issue&&!rows.length?(issue.status?.includes('采集不可用')?'本期已出版，采集未成功，无法判断是否有新增。':issue.status?.includes('未运行')?'本期已补建，原定采集未运行。':'本期已出版，没有符合收录条件的新消息。'):'本栏目暂无报道。'
 }
 async function load(){
   try{
@@ -107,6 +112,7 @@ async function load(){
     offline=r.headers.has('X-Offline')
     const old=issue===db.issues[0]?null:issue
     db=data
+    missing=''
     issue=db.issues.find(i=>i.id===old?.id&&i.version===old?.version)||db.issues[0]
     $('issues').replaceChildren()
     db.issues.forEach((i,k)=>{node($('issues'),'option',label(i.id)+(i.version?'':' · V1.0 存档')).value=k})
@@ -121,14 +127,27 @@ async function showAudit(){
     const r=await fetch('sources.json',{cache:'no-store'})
     const audit=await r.json()
     box.replaceChildren()
-    node(box,'p','记录时间 '+audit.checked.slice(0,16).replace('T',' ')+' 北京时间。成功解析不代表有新稿。数字为近七日记录数与合并前入选数。')
+    node(box,'h4','出版日志')
+    for(const h of audit.history.filter(x=>x.slot)){
+      const line=node(box,'p')
+      node(line,'strong',label(h.slot)+'　'+h.status+'　'+h.at.slice(11,16))
+      node(line,'br')
+      const detail=h.raw==null?'旧版未记录原始总数，关键词与编辑合计排除 '+h.combinedRejected:'读取 '+h.raw+' · 无效 '+h.invalid+' · 关键词排除 '+h.keywordRejected+' · 编辑排除 '+h.ruleRejected+' · 编辑错误 '+h.editErrors
+      node(line,'span',detail+' · 解析 '+h.parsed+' · 日期排除 '+(h.dateRejected??(h.expired+h.future))+' · 七日内 '+h.recent+' · 有效稿 '+h.valid+' · 已刊重复 '+h.duplicates+' · 同期合并 '+(h.merged||0)+' · 限额排除 '+(h.limited||0)+' · 最终刊登 '+h.printed)
+      if(h.detail){
+        const more=node(line,'details')
+        node(more,'summary','查看旧版各源明细（解析 / 七日内 / 入选）')
+        for(const f of h.detail)node(more,'div',f.name+'　'+(f.error||[f.parsed,f.recent,f.accepted].join(' / ')))
+      }
+    }
+    node(box,'p','记录时间 '+audit.checked.slice(0,16).replace('T',' ')+' 北京时间。成功解析不代表有新稿。数字依次为读取、解析、七日内、合并前入选。')
     for(const tier of ['official','media']){
       const feeds=audit.feeds.filter(f=>f.tier===tier)
       node(box,'h4',(tier==='official'?'官方发布渠道':'补充媒体')+' · '+feeds.filter(f=>!f.error).length+' / '+feeds.length)
       for(const f of feeds){
         const line=node(box,'div')
         link(line,f,f.name+' ↗')
-        node(line,'span','　'+(f.error||f.recent+' 条 · 入选 '+f.accepted)+(f.warning?' '+f.warning:''))
+        node(line,'span','　'+(f.error||[f.rawCount??'—',f.parsed,f.recent,f.accepted].join(' / ')+(f.recent?'':' · 七日无有效条目'))+(f.warning?' '+f.warning:''))
       }
     }
     node(box,'h4','覆盖范围与备用来源')

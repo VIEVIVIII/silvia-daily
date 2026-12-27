@@ -33,7 +33,13 @@ jobs:
         id: collect
         if: github.event_name != 'push'
         continue-on-error: true
-        run: python3 collect.py
+        timeout-minutes: 6
+        run: python3 collect.py fetch "$RUNNER_TEMP/edition.json"
+      - name: Publish edition even if collection failed
+        id: edition
+        if: always() && !cancelled() && github.event_name != 'push' && steps.collect.outcome != 'skipped'
+        continue-on-error: true
+        run: python3 collect.py publish "$RUNNER_TEMP/edition.json"
       - name: Archive database
         run: |
           git config user.name 'github-actions[bot]'
@@ -48,5 +54,5 @@ jobs:
           path: docs
       - uses: actions/deploy-pages@v4
         id: deployment
-      - if: steps.collect.outcome == 'failure'
+      - if: steps.collect.outcome == 'failure' || steps.edition.outcome == 'failure'
         run: exit 1

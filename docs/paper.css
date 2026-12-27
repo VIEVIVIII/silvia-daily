@@ -49,3 +49,5 @@ summary{cursor:pointer;color:var(--green)}
 #logs p{margin:0 0 12px}
 .meta{gap:4px;flex-wrap:wrap}
 @media(max-width:410px){.meta{font-size:11px}.by{font-size:12px}}
+
+.supplement{grid-column:1/-1;color:var(--green);font-size:18px;margin:24px 0 0;border-bottom:1px solid var(--green);padding-bottom:10px}
