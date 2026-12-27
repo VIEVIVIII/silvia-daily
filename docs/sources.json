@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-27T22:42:27+08:00",
+ "checked": "2026-12-27T22:46:33+08:00",
  "feeds": [
   {
    "name": "OpenAI",
@@ -934,6 +934,31 @@
   }
  ],
  "history": [
+  {
+   "slot": "2026-12-27-pm",
+   "at": "2026-12-27T22:46:33+08:00",
+   "status": "已出版 · 有新增",
+   "mode": "正常出版",
+   "raw": 3316,
+   "invalid": 0,
+   "parsed": 3316,
+   "expired": 2597,
+   "future": 0,
+   "recent": 719,
+   "keywordRejected": 504,
+   "ruleRejected": 188,
+   "editErrors": 0,
+   "valid": 27,
+   "duplicates": 27,
+   "merged": 0,
+   "limited": 0,
+   "added": 0,
+   "fresh": 6,
+   "supplement": 1,
+   "printed": 7,
+   "failed": 0,
+   "failures": {}
+  },
   {
    "slot": "2026-12-27-pm",
    "at": "2026-12-27T22:42:27+08:00",
