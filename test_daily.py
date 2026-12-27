@@ -5,7 +5,7 @@ from collect import update, TZ, classify
 class TestDaily(unittest.TestCase):
     def test_issues(self):
         t=dt.datetime(2026,1,1,8,tzinfo=TZ)
-        a=dict(url='https://example.org/a',title='test',source='s',category='世界',via=False,date='2026')
+        a=dict(url='https://example.org/a',title='test',source='s',category='世界',summary='',via=False,date='2026')
         db=update({},t,[a],[])
         self.assertEqual(db['issues'][0]['id'],'2026-01-01-am')
         update(db,t+dt.timedelta(hours=12),[dict(a,url=a['url']+'?utm_source=b')],[])
@@ -21,4 +21,5 @@ class TestDaily(unittest.TestCase):
         self.assertIsNone(classify('电影首映','人工智能'))
         self.assertEqual(classify('Chovy',''),'电竞')
         self.assertEqual(classify('ROCKETOYS 预售',''),'收藏')
+
 
