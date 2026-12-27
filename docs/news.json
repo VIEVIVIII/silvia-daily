@@ -1,5 +1,482 @@
 {
+ "version": "1.1",
+ "checked": "2026-12-27T10:28+08:00",
+ "slot": "2026-12-27-am",
  "issues": [
+  {
+   "id": "2026-12-27-am",
+   "version": "1.1",
+   "items": [
+    {
+     "url": "https://www.youtube.com/watch?v=ZaPKHXt-20I",
+     "title": "INART 展示《黑客帝国 2》崔妮蒂人偶",
+     "summary": "INART 在直播中介绍了 1/6 比例的崔妮蒂收藏人偶，并在视频说明中提供预订入口。",
+     "facts": {
+      "比例": "1/6"
+     },
+     "event": "d1a8ef2f6b9d889ca2f4b986",
+     "category": "收藏",
+     "method": "编辑编译",
+     "date": "2026-12-26",
+     "collected": "2026-12-27T10:28+08:00",
+     "source": "INART Official · YouTube",
+     "status": "官方发布",
+     "sources": [
+      {
+       "name": "INART Official · YouTube",
+       "url": "https://www.youtube.com/watch?v=zsnASqPhxYM",
+       "date": "2026-12-26",
+       "status": "官方发布",
+       "collected": "2026-12-27T10:28+08:00"
+      },
+      {
+       "name": "INART Official · YouTube",
+       "url": "https://www.youtube.com/watch?v=ZaPKHXt-20I",
+       "date": "2026-12-27",
+       "status": "官方发布",
+       "collected": "2026-12-27T10:28+08:00"
+      }
+     ]
+    },
+    {
+     "url": "https://aespa-official.jp/news/dometour2027-general2/",
+     "title": "aespa 日本巡演开放第二轮公众抽选",
+     "summary": "东京巨蛋安排在 3 月 6 日和 7 日，大阪京瓷巨蛋安排在 4 月 3 日和 4 日。每张指定席票另收 1,000 日元系统手续费。",
+     "facts": {
+      "演出地点": "东京巨蛋、大阪京瓷巨蛋",
+      "票价": "14,800 日元／张（含税）",
+      "抽选申请": "2026-12-25 12:00 至 2027-01-11 23:59（日本时间）"
+     },
+     "event": "aabfeeb8d79602e913951905",
+     "category": "音乐",
+     "method": "编辑编译",
+     "date": "2026-12-25",
+     "collected": "2026-12-27T10:28+08:00",
+     "source": "aespa 日本",
+     "status": "官方发布",
+     "sources": [
+      {
+       "name": "aespa 日本",
+       "url": "https://aespa-official.jp/news/dometour2027-general2/",
+       "date": "2026-12-25",
+       "status": "官方发布",
+       "collected": "2026-12-27T10:28+08:00"
+      }
+     ]
+    },
+    {
+     "url": "https://www.sonymusic.co.jp/artist/kinggnu/info/589644",
+     "title": "King Gnu 将在第 77 届 NHK 红白歌会上演唱《AIZO》",
+     "summary": "索尼音乐公布了出演曲目。节目将于 12 月 31 日日本时间 19 时 20 分开播，该时刻为节目开始时间。",
+     "facts": {
+      "节目开播": "12 月 31 日 19:20（日本时间）"
+     },
+     "event": "fd40d38cd24e6bfc2e151939",
+     "category": "音乐",
+     "method": "编辑编译",
+     "date": "2026-12-24",
+     "collected": "2026-12-27T10:28+08:00",
+     "source": "King Gnu · Sony Music",
+     "status": "官方发布",
+     "sources": [
+      {
+       "name": "King Gnu · Sony Music",
+       "url": "https://www.sonymusic.co.jp/artist/kinggnu/info/589644",
+       "date": "2026-12-24",
+       "status": "官方发布",
+       "collected": "2026-12-27T10:28+08:00"
+      }
+     ]
+    },
+    {
+     "url": "https://news.un.org/feed/view/zh/story/2026/12/1143410",
+     "title": "联合国人权高专要求美国停止遣返部分索马里难民",
+     "summary": "蒂尔克表示，美国应履行国际人权法和难民法规定的义务。相关计划涉及尚未取得永久居留权的索马里难民。",
+     "facts": {},
+     "event": "bd15b6a75ff817e31d7e0f82",
+     "category": "世界",
+     "method": "编辑编译",
+     "date": "2026-12-24",
+     "collected": "2026-12-27T10:28+08:00",
+     "source": "联合国新闻",
+     "status": "官方发布",
+     "sources": [
+      {
+       "name": "联合国新闻",
+       "url": "https://news.un.org/feed/view/zh/story/2026/12/1143410",
+       "date": "2026-12-24",
+       "status": "官方发布",
+       "collected": "2026-12-27T10:28+08:00"
+      }
+     ]
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=RFMoOZgcn3M",
+     "title": "Hot Toys 展示《复仇者联盟：毁灭日》人偶系列",
+     "summary": "品牌通过视频展示了多款以影片场景为设计依据的 1/6 比例收藏人偶。",
+     "facts": {
+      "比例": "1/6"
+     },
+     "event": "f82163b4e741b35709004460",
+     "category": "收藏",
+     "method": "编辑编译",
+     "date": "2026-12-24",
+     "collected": "2026-12-27T10:28+08:00",
+     "source": "Hot Toys Official · YouTube",
+     "status": "官方发布",
+     "sources": [
+      {
+       "name": "Hot Toys Official · YouTube",
+       "url": "https://www.youtube.com/watch?v=RFMoOZgcn3M",
+       "date": "2026-12-24",
+       "status": "官方发布",
+       "collected": "2026-12-27T10:28+08:00"
+      }
+     ]
+    },
+    {
+     "event": "fe43e288d48044439507f7d4",
+     "title": "《复仇者联盟：毁灭日》公布院线上映消息",
+     "summary": "Marvel Entertainment 在影片宣传中标明该片已在影院上映。各地档期以当地院线为准。",
+     "facts": {},
+     "category": "银幕",
+     "method": "规则整理",
+     "date": "2026-12-24",
+     "collected": "2026-12-27T10:28+08:00",
+     "source": "Marvel Entertainment · YouTube",
+     "url": "https://www.youtube.com/watch?v=dr8e-Ow48Cw",
+     "status": "官方发布",
+     "sources": [
+      {
+       "name": "Marvel Entertainment · YouTube",
+       "url": "https://www.youtube.com/watch?v=dr8e-Ow48Cw",
+       "date": "2026-12-24",
+       "status": "官方发布",
+       "collected": "2026-12-27T10:28+08:00"
+      }
+     ]
+    },
+    {
+     "url": "https://openai.com/index/animating-worlds",
+     "title": "OpenAI 展示可继续编辑的 AI 动画制作流程",
+     "summary": "演示从艺术家的工作流程出发，说明如何用 AI 创建动画，再对生成结果进行调整。",
+     "facts": {},
+     "event": "d649a952674005e663189a78",
+     "category": "人工智能",
+     "method": "编辑编译",
+     "date": "2026-12-23",
+     "collected": "2026-12-27T10:28+08:00",
+     "source": "OpenAI",
+     "status": "官方发布",
+     "sources": [
+      {
+       "name": "OpenAI",
+       "url": "https://openai.com/index/animating-worlds",
+       "date": "2026-12-23",
+       "status": "官方发布",
+       "collected": "2026-12-27T10:28+08:00"
+      }
+     ]
+    },
+    {
+     "url": "https://news.un.org/feed/view/zh/story/2026/12/1143405",
+     "title": "波拉德将从 2027 年 1 月起代理联合国秘书长职务",
+     "summary": "联合国大会任命凯瑟琳·波拉德担任代理秘书长，任期从 2027 年 1 月 1 日开始，为期两个月。",
+     "facts": {},
+     "event": "5823ae56c13c6f329eef38a7",
+     "category": "世界",
+     "method": "编辑编译",
+     "date": "2026-12-23",
+     "collected": "2026-12-27T10:28+08:00",
+     "source": "联合国新闻",
+     "status": "官方发布",
+     "sources": [
+      {
+       "name": "联合国新闻",
+       "url": "https://news.un.org/feed/view/zh/story/2026/12/1143405",
+       "date": "2026-12-23",
+       "status": "官方发布",
+       "collected": "2026-12-27T10:28+08:00"
+      }
+     ]
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=6Q3Of2bVS8E",
+     "title": "Runway 发布图像与视频生成入门教程",
+     "summary": "教程从第一张 AI 图像的生成讲起，介绍模型选择、设置和点数，再演示视频制作流程。",
+     "facts": {},
+     "event": "789bd1e4f808bb4e0fb51586",
+     "category": "人工智能",
+     "method": "编辑编译",
+     "date": "2026-12-23",
+     "collected": "2026-12-27T10:28+08:00",
+     "source": "Runway · YouTube",
+     "status": "官方发布",
+     "sources": [
+      {
+       "name": "Runway · YouTube",
+       "url": "https://www.youtube.com/watch?v=6Q3Of2bVS8E",
+       "date": "2026-12-23",
+       "status": "官方发布",
+       "collected": "2026-12-27T10:28+08:00"
+      }
+     ]
+    },
+    {
+     "url": "https://news.un.org/feed/view/zh/story/2026/12/1143402",
+     "title": "联合国机构警告乌克兰平民伤亡增加",
+     "summary": "联合国乌克兰人权监测团和儿童基金会称，俄军袭击加剧，扎波罗热数万名儿童需要在地下避难所学习和生活。",
+     "facts": {},
+     "event": "071e8f8d3a313daff35f5e4b",
+     "category": "世界",
+     "method": "编辑编译",
+     "date": "2026-12-22",
+     "collected": "2026-12-27T10:28+08:00",
+     "source": "联合国新闻",
+     "status": "官方发布",
+     "sources": [
+      {
+       "name": "联合国新闻",
+       "url": "https://news.un.org/feed/view/zh/story/2026/12/1143402",
+       "date": "2026-12-22",
+       "status": "官方发布",
+       "collected": "2026-12-27T10:28+08:00"
+      }
+     ]
+    },
+    {
+     "event": "fe06aaf6b3a6e6c6789b8528",
+     "title": "联合国为巴勒斯坦被占领土寻求46亿美元援助资金",
+     "summary": "联合国计划向巴勒斯坦被占领土的300万人提供援助，筹款目标为46亿美元。",
+     "facts": {},
+     "category": "世界",
+     "method": "规则整理",
+     "date": "2026-12-22",
+     "collected": "2026-12-27T10:28+08:00",
+     "source": "联合国新闻",
+     "url": "https://news.un.org/feed/view/zh/story/2026/12/1143401",
+     "status": "官方发布",
+     "sources": [
+      {
+       "name": "联合国新闻",
+       "url": "https://news.un.org/feed/view/zh/story/2026/12/1143401",
+       "date": "2026-12-22",
+       "status": "官方发布",
+       "collected": "2026-12-27T10:28+08:00"
+      }
+     ]
+    },
+    {
+     "event": "afcad8ea6fca22a6a84b90e1",
+     "title": "《沙丘 3》公布院线上映消息",
+     "summary": "Warner Bros. 在影片宣传中标明该片已在影院上映。各地档期以当地院线为准。",
+     "facts": {},
+     "category": "银幕",
+     "method": "规则整理",
+     "date": "2026-12-21",
+     "collected": "2026-12-27T10:28+08:00",
+     "source": "Warner Bros. · YouTube",
+     "url": "https://www.youtube.com/shorts/SZVsnujDS6Y",
+     "status": "官方发布",
+     "sources": [
+      {
+       "name": "Warner Bros. · YouTube",
+       "url": "https://www.youtube.com/shorts/CNKbai3eq0A",
+       "date": "2026-12-21",
+       "status": "官方发布",
+       "collected": "2026-12-27T10:28+08:00"
+      },
+      {
+       "name": "Warner Bros. · YouTube",
+       "url": "https://www.youtube.com/shorts/SZVsnujDS6Y",
+       "date": "2026-12-22",
+       "status": "官方发布",
+       "collected": "2026-12-27T10:28+08:00"
+      },
+      {
+       "name": "Warner Bros. · YouTube",
+       "url": "https://www.youtube.com/shorts/taN2eGogGWI",
+       "date": "2026-12-22",
+       "status": "官方发布",
+       "collected": "2026-12-27T10:28+08:00"
+      }
+     ]
+    },
+    {
+     "url": "https://openai.com/index/next-generation-game-development",
+     "title": "OpenAI 用 GPT-Ada 测试两种游戏开发路径",
+     "summary": "团队称在两周内完成两款游戏，一款与电影团队合作改编自 CRITTERZ，另一款 Bite Size Town 从零开发。",
+     "facts": {},
+     "event": "6301f3207cea5a776bcaa58d",
+     "category": "人工智能",
+     "method": "编辑编译",
+     "date": "2026-12-21",
+     "collected": "2026-12-27T10:28+08:00",
+     "source": "OpenAI",
+     "status": "官方发布",
+     "sources": [
+      {
+       "name": "OpenAI",
+       "url": "https://openai.com/index/next-generation-game-development",
+       "date": "2026-12-21",
+       "status": "官方发布",
+       "collected": "2026-12-27T10:28+08:00"
+      }
+     ]
+    },
+    {
+     "event": "2e8e97788995e9c87686281f",
+     "title": "GPT‑6.2 Cyber 发布，面向网络安全",
+     "summary": "OpenAI 介绍了 GPT‑6.2 Cyber。公告提到该模型用于网络安全研究，目前提供早期访问。",
+     "facts": {},
+     "category": "人工智能",
+     "method": "规则整理",
+     "date": "2026-12-21",
+     "collected": "2026-12-27T10:28+08:00",
+     "source": "OpenAI",
+     "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+     "status": "官方发布",
+     "sources": [
+      {
+       "name": "OpenAI",
+       "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+       "date": "2026-12-21",
+       "status": "官方发布",
+       "collected": "2026-12-27T10:28+08:00"
+      }
+     ]
+    },
+    {
+     "event": "fa840cf689a428ab660cb528",
+     "title": "《坂本日常》动画第 2 季公布播出信息",
+     "summary": "周刊少年 Jump 公布的开播日期为2027年1月18日。播放平台包括东京电视台系列频道。",
+     "facts": {
+      "开播日": "2027年1月18日"
+     },
+     "category": "漫画",
+     "method": "规则整理",
+     "date": "2026-12-21",
+     "collected": "2026-12-27T10:28+08:00",
+     "source": "周刊少年 Jump",
+     "url": "https://www.shonenjump.com/j/news/",
+     "status": "官方发布",
+     "sources": [
+      {
+       "name": "周刊少年 Jump",
+       "url": "https://www.shonenjump.com/j/news/",
+       "date": "2026-12-21",
+       "status": "官方发布",
+       "collected": "2026-12-27T10:28+08:00"
+      }
+     ]
+    },
+    {
+     "url": "https://www.youtube.com/shorts/ZAaVDYAvi34",
+     "title": "《神乐钵》动画定于 2027 年 4 月开播",
+     "summary": "少年 Jump 发布配音宣传片。动画将在东京电视台系列频道播出，ABEMA 同步上线，首集延长 10 分钟。",
+     "facts": {
+      "首播": "2027-04-03 22:30（日本时间）"
+     },
+     "event": "ce79f758f4eb111a52afe67f",
+     "category": "漫画",
+     "method": "编辑编译",
+     "date": "2026-12-21",
+     "collected": "2026-12-27T10:28+08:00",
+     "source": "SHONEN JUMP CHANNEL OFFICIAL · YouTube",
+     "status": "官方发布",
+     "sources": [
+      {
+       "name": "SHONEN JUMP CHANNEL OFFICIAL · YouTube",
+       "url": "https://www.youtube.com/shorts/ZAaVDYAvi34",
+       "date": "2026-12-21",
+       "status": "官方发布",
+       "collected": "2026-12-27T10:28+08:00"
+      }
+     ]
+    },
+    {
+     "event": "b542b5b198f07563c4db3eac",
+     "title": "《朱音落语》动画第 2 季公布播出信息",
+     "summary": "周刊少年 Jump 公布的开播日期为2027年1月9日。播出安排包括朝日电视台系列频道。",
+     "facts": {
+      "开播日": "2027年1月9日"
+     },
+     "category": "漫画",
+     "method": "规则整理",
+     "date": "2026-12-20",
+     "collected": "2026-12-27T10:28+08:00",
+     "source": "周刊少年 Jump",
+     "url": "https://www.shonenjump.com/j/news/",
+     "status": "官方发布",
+     "sources": [
+      {
+       "name": "周刊少年 Jump",
+       "url": "https://www.shonenjump.com/j/news/",
+       "date": "2026-12-21",
+       "status": "官方发布",
+       "collected": "2026-12-27T10:28+08:00"
+      },
+      {
+       "name": "Anime News Network",
+       "url": "https://www.animenewsnetwork.com/news/2026-12-20/akane-banashi-season-2-anime-reveals-1st-promo-video-new-cast-member-theme-songs-artist/.245031",
+       "date": "2026-12-20",
+       "status": "媒体报道",
+       "collected": "2026-12-27T10:28+08:00"
+      }
+     ]
+    },
+    {
+     "url": "https://www.toyark.com/2026/12/23/spider-man-3-new-hot-toys-spider-man-figure-604105",
+     "title": "Hot Toys 更新《蜘蛛侠 3》彼得·帕克人偶造型",
+     "summary": "据 Toyark 报道，这款人偶以托比·马奎尔版蜘蛛侠为原型，更新了素体以及戴面罩和未戴面罩的两款头雕。",
+     "facts": {
+      "比例": "1/6"
+     },
+     "event": "3ce5fb5b4e46d7192dd788d3",
+     "category": "收藏",
+     "method": "编辑编译",
+     "date": "2026-12-23",
+     "collected": "2026-12-27T10:28+08:00",
+     "source": "Toyark",
+     "status": "媒体报道",
+     "sources": [
+      {
+       "name": "Toyark",
+       "url": "https://www.toyark.com/2026/12/23/spider-man-3-new-hot-toys-spider-man-figure-604105",
+       "date": "2026-12-23",
+       "status": "媒体报道",
+       "collected": "2026-12-27T10:28+08:00"
+      }
+     ]
+    },
+    {
+     "url": "https://brickset.com/article/137306",
+     "title": "乐高漫威 67003 机甲套装公布产品图",
+     "summary": "据 Brickset 报道，这款以毁灭博士和雷神为主题的套装包含 237 个零件。报道列出的开售日为 1 月 1 日。",
+     "facts": {
+      "产品编号": "67003",
+      "地区标价": "£26.99 ／ $29.99 ／ €29.99",
+      "开售": "1 月 1 日（原文未列年份）"
+     },
+     "event": "f62332831ae05cecb116701e",
+     "category": "联名",
+     "method": "编辑编译",
+     "date": "2026-12-21",
+     "collected": "2026-12-27T10:28+08:00",
+     "source": "Brickset",
+     "status": "媒体报道",
+     "sources": [
+      {
+       "name": "Brickset",
+       "url": "https://brickset.com/article/137306",
+       "date": "2026-12-21",
+       "status": "媒体报道",
+       "collected": "2026-12-27T10:28+08:00"
+      }
+     ]
+    }
+   ]
+  },
   {
    "id": "2026-12-27-am",
    "items": [
@@ -222,63 +699,7 @@
    ]
   }
  ],
- "seen": {
-  "d97191e433ef64fdb517774b": "2026-12-27",
-  "187f898cd6c0ce9f233d4069": "2026-12-27",
-  "7cb84921a681f034c7e34d44": "2026-12-27",
-  "2c5fcfd7334ea5e893727792": "2026-12-27",
-  "f34abfc1d3b0a638aa813adf": "2026-12-27",
-  "1216dc1df2ec8d8b4071da8d": "2026-12-27",
-  "bc8b9e098ef2b3cc9bad6cf3": "2026-12-27",
-  "924985c7397357bef6b9bde2": "2026-12-27",
-  "88310a07f9efc3b28e833938": "2026-12-27",
-  "e6ad1cdda2671663804e06f5": "2026-12-27",
-  "ce5dcc90e9ea17c68f388260": "2026-12-27",
-  "576fe2b0951b0fa06799e640": "2026-12-27",
-  "19bb7dda57da6670a6e905bf": "2026-12-27",
-  "eb76e17825e285501cb323d0": "2026-12-27",
-  "fccd45bcfdde065db3e8dfb2": "2026-12-27",
-  "c23b58b8e304ca4429c31e0c": "2026-12-27",
-  "bb11a6e5597cda92205a86c2": "2026-12-27",
-  "d6755fa21972c3c34001afbd": "2026-12-27",
-  "d50d5b1febfba440099e1992": "2026-12-27",
-  "d9c54e80e42d19cc76cc28e2": "2026-12-27",
-  "17a9bf09b0e209b33e0f1c16": "2026-12-27",
-  "68bbcca2690c7fcab8be9f10": "2026-12-27",
-  "de66a50303aa8b26b8b58147": "2026-12-27",
-  "5a3cee1c7f21b253f790fd67": "2026-12-27",
-  "588bb2c7790c098017261e23": "2026-12-27",
-  "9afd742cd045a4cce4432fe6": "2026-12-27",
-  "f3cd08999b2bc91d3feecb0a": "2026-12-27",
-  "ceee0aca7295868e40b7492a": "2026-12-27",
-  "feeb7986eb8e08b51efdaaa2": "2026-12-27",
-  "091f6793fa9c4739daafdd82": "2026-12-27",
-  "df3327aadc5a6b9e598272c2": "2026-12-27",
-  "48d8a54d8cd8ab521d799991": "2026-12-27",
-  "46723ba137ca6a0891afbfb8": "2026-12-27",
-  "0f0cd9bddaea290f951b4e5f": "2026-12-27",
-  "7d29f45d2f38db8fcb6fb5b4": "2026-12-27",
-  "996455c1c74e989e8503f1d3": "2026-12-27",
-  "36e3093ff66ce7c44514571e": "2026-12-27",
-  "0c81196dd8c82766f9004e03": "2026-12-27",
-  "af64a5823fe8c23b25548521": "2026-12-27",
-  "aa79d0f6b439899b2af5912b": "2026-12-27",
-  "6f81cb94013c36d6cef39a88": "2026-12-27",
-  "1abf3036418989ba917e9c3a": "2026-12-27",
-  "7e51b04951dadd4b4bca1df9": "2026-12-27",
-  "e3c10adda4bee751723c5a07": "2026-12-27",
-  "1159073c74502c2525424437": "2026-12-27",
-  "fdf75dc51287ad526668f2a0": "2026-12-27",
-  "622afca459757d6d9e1323b1": "2026-12-27",
-  "92514bf65023093753e3301d": "2026-12-27",
-  "062f720dc43045c97df5d0b8": "2026-12-27",
-  "791ce9fc14dcee1efe9476d8": "2026-12-27",
-  "d4e20e6f90dc82411ac9608b": "2026-12-27"
- },
- "checked": "2026-12-27T10:07:40.600964+08:00",
- "failed": [],
- "total": 21,
- "slot": "2026-12-27-am",
  "empty": false,
- "backups": []
+ "failed": [],
+ "total": 49
 }

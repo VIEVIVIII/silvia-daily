@@ -1,0 +1,13 @@
+{
+  "X / Instagram / Facebook / 微博": "未配置公开订阅授权，不读取登录后内容。优先使用下列官网、唱片公司及 YouTube。未经核实的同名账号不入库。",
+  "星球大战 / 漫威 / X-Men / 蜘蛛侠": "Star Wars、Marvel、Sony Pictures 及 LEGO 官方频道；Jedi News、SuperHeroHype、Brickset 补充。",
+  "指环王 / 沙丘 / 基地": "Prime Video、Warner Bros.、Apple TV。仅对作品匹配的公告编稿。",
+  "火影忍者 / 咒术回战": "NARUTO 官方频道、jujutsukaisen.jp、少年 Jump。JUMP MV 等仅处理符合栏目范围的动态。",
+  "Jump 全系": "已订阅周刊少年 Jump、少年 Jump+、Jump SQ.、Young Jump 和官方频道。Ultra Jump、V Jump、最强 Jump、Jump GIGA 及其他刊物的独立页面尚未全接入，仅通过集英社公告和有 Jump 标识的专业报道补充。",
+  "Hot Toys / INART / ROCKETOYS": "前两者采用品牌频道和 INART 博客。ROCKETOYS 未核实可稳定订阅的品牌账号，以 Toyark 对应报道补充，保留媒体标签。",
+  "King Gnu / aespa / NCT 127": "Sony Music、aespa 日本及 NCT 日本官网、艺人频道。Soompi 为补充。",
+  "Drake / Kanye West / Kendrick Lamar": "艺人 YouTube 频道。频道无新稿时不从娱乐聚合补位。",
+  "Chovy / Gen.G": "Gen.G 博客、战队与 LCK 官方频道。无公开赛果依据不推断胜负。",
+  "人工智能与建筑设计": "OpenAI、Google AI、NVIDIA、Blender 官网及 Anthropic、Runway、Google DeepMind、Autodesk、Adobe、Stability AI 频道。IT之家补充。微软及其他厂商暂未单独订阅。",
+  "中国 / 美国 / 国际": "联合国新闻仅代表机构发布；BBC 中文与德国之声为媒体来源。没有多方证据时不作独立事实认定。"
+}

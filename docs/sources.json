@@ -1,0 +1,522 @@
+{
+ "checked": "2026-12-27T10:28+08:00",
+ "feeds": [
+  {
+   "name": "OpenAI",
+   "tier": "official",
+   "category": "人工智能",
+   "parser": "rss",
+   "url": "https://openai.com/news/rss.xml",
+   "recent": 10,
+   "parsed": 1492,
+   "accepted": 3
+  },
+  {
+   "name": "Google AI",
+   "tier": "official",
+   "category": "人工智能",
+   "parser": "rss",
+   "url": "https://blog.google/innovation-and-ai/technology/ai/rss/",
+   "recent": 1,
+   "parsed": 20,
+   "accepted": 0
+  },
+  {
+   "name": "NVIDIA",
+   "tier": "official",
+   "category": "人工智能",
+   "parser": "rss",
+   "url": "https://blogs.nvidia.com/feed/",
+   "recent": 0,
+   "parsed": 18,
+   "accepted": 0
+  },
+  {
+   "name": "Blender",
+   "tier": "official",
+   "category": "人工智能",
+   "parser": "rss",
+   "url": "https://www.blender.org/feed/",
+   "recent": 1,
+   "parsed": 9,
+   "accepted": 0
+  },
+  {
+   "name": "INART",
+   "tier": "official",
+   "category": "收藏",
+   "parser": "rss",
+   "url": "https://global.inart.studio/blogs/news.atom",
+   "recent": 0,
+   "parsed": 8,
+   "accepted": 0
+  },
+  {
+   "name": "Gen.G",
+   "tier": "official",
+   "category": "电竞",
+   "parser": "rss",
+   "url": "https://geng.gg/blogs/news.atom",
+   "recent": 0,
+   "parsed": 30,
+   "accepted": 0
+  },
+  {
+   "name": "少年 Jump+",
+   "tier": "official",
+   "category": "漫画",
+   "parser": "rss",
+   "url": "https://shonenjumpplus.com/rss",
+   "recent": 124,
+   "parsed": 124,
+   "accepted": 0
+  },
+  {
+   "name": "Young Jump",
+   "tier": "official",
+   "category": "漫画",
+   "parser": "yj",
+   "url": "https://youngjump.jp/",
+   "recent": 4,
+   "parsed": 10,
+   "accepted": 0
+  },
+  {
+   "name": "Jump SQ.",
+   "tier": "official",
+   "category": "漫画",
+   "parser": "sq",
+   "url": "https://jumpsq.shueisha.co.jp/",
+   "recent": 0,
+   "parsed": 11,
+   "accepted": 0
+  },
+  {
+   "name": "周刊少年 Jump",
+   "tier": "official",
+   "category": "漫画",
+   "parser": "jump",
+   "url": "https://www.shonenjump.com/j/news/",
+   "recent": 10,
+   "parsed": 10,
+   "accepted": 2
+  },
+  {
+   "name": "咒术回战",
+   "tier": "official",
+   "category": "漫画",
+   "parser": "jjk",
+   "url": "https://jujutsukaisen.jp/news/news.json",
+   "recent": 1,
+   "parsed": 691,
+   "accepted": 0
+  },
+  {
+   "name": "King Gnu · Sony Music",
+   "tier": "official",
+   "category": "音乐",
+   "parser": "sony",
+   "url": "https://www.sonymusic.co.jp/json/v2/artist/kinggnu/information/list/start/0/count/10",
+   "recent": 1,
+   "parsed": 10,
+   "accepted": 1
+  },
+  {
+   "name": "aespa 日本",
+   "tier": "official",
+   "category": "音乐",
+   "parser": "aes",
+   "url": "https://aespa-official.jp/news/",
+   "recent": 1,
+   "parsed": 20,
+   "accepted": 1
+  },
+  {
+   "name": "NCT 日本",
+   "tier": "official",
+   "category": "音乐",
+   "parser": "nct",
+   "url": "https://nct-jp.net/news/",
+   "recent": 3,
+   "parsed": 10,
+   "accepted": 0
+  },
+  {
+   "name": "联合国新闻",
+   "tier": "official",
+   "category": "世界",
+   "parser": "rss",
+   "url": "https://news.un.org/feed/subscribe/zh/news/all/rss.xml",
+   "recent": 25,
+   "parsed": 30,
+   "accepted": 4
+  },
+  {
+   "name": "德国之声",
+   "tier": "media",
+   "category": "世界",
+   "parser": "rss",
+   "url": "https://rss.dw.com/rdf/rss-chi-all",
+   "recent": 33,
+   "parsed": 60,
+   "accepted": 0
+  },
+  {
+   "name": "BBC 中文",
+   "tier": "media",
+   "category": "世界",
+   "parser": "rss",
+   "url": "https://feeds.bbci.co.uk/zhongwen/trad/rss.xml",
+   "recent": 27,
+   "parsed": 38,
+   "accepted": 0
+  },
+  {
+   "name": "Brickset",
+   "tier": "media",
+   "category": "联名",
+   "parser": "rss",
+   "url": "https://brickset.com/feed",
+   "recent": 40,
+   "parsed": 40,
+   "accepted": 1
+  },
+  {
+   "name": "Toyark",
+   "tier": "media",
+   "category": "收藏",
+   "parser": "rss",
+   "url": "https://www.toyark.com/feed/",
+   "recent": 7,
+   "parsed": 10,
+   "accepted": 1
+  },
+  {
+   "name": "Anime News Network",
+   "tier": "media",
+   "category": "漫画",
+   "parser": "rss",
+   "url": "https://www.animenewsnetwork.com/all/rss.xml?ann-edition=us",
+   "recent": 146,
+   "parsed": 147,
+   "accepted": 1
+  },
+  {
+   "name": "Soompi",
+   "tier": "media",
+   "category": "音乐",
+   "parser": "rss",
+   "url": "https://www.soompi.com/feed",
+   "recent": 60,
+   "parsed": 60,
+   "accepted": 0
+  },
+  {
+   "name": "IT之家",
+   "tier": "media",
+   "category": "人工智能",
+   "parser": "rss",
+   "url": "https://www.ithome.com/rss/",
+   "recent": 60,
+   "parsed": 60,
+   "accepted": 0
+  },
+  {
+   "name": "SuperHeroHype",
+   "tier": "media",
+   "category": "银幕",
+   "parser": "rss",
+   "url": "https://www.superherohype.com/feed",
+   "recent": 20,
+   "parsed": 20,
+   "accepted": 0
+  },
+  {
+   "name": "Jedi News",
+   "tier": "media",
+   "category": "银幕",
+   "parser": "rss",
+   "url": "https://www.jedinews.com/feed/",
+   "recent": 35,
+   "parsed": 35,
+   "accepted": 0
+  },
+  {
+   "name": "aespa · YouTube",
+   "tier": "official",
+   "category": "音乐",
+   "parser": "youtube",
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC9GtSLeksfK4yuJ_g1lgQbg",
+   "recent": 9,
+   "parsed": 15,
+   "accepted": 0
+  },
+  {
+   "name": "NCT 127 · YouTube",
+   "tier": "official",
+   "category": "音乐",
+   "parser": "youtube",
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCk2E0dbAyEJWnrN2bbQOcbg",
+   "recent": 9,
+   "parsed": 15,
+   "accepted": 0
+  },
+  {
+   "name": "King Gnu official YouTube channel · YouTube",
+   "tier": "official",
+   "category": "音乐",
+   "parser": "youtube",
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCkB8HnJSDSJ2hkLQFUc-YrQ",
+   "recent": 7,
+   "parsed": 15,
+   "accepted": 0
+  },
+  {
+   "name": "Drake · YouTube",
+   "tier": "official",
+   "category": "音乐",
+   "parser": "youtube",
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCByOQJjav0CUDwxCk-jVNRQ",
+   "recent": 0,
+   "parsed": 15,
+   "accepted": 0
+  },
+  {
+   "name": "Kanye West · YouTube",
+   "tier": "official",
+   "category": "音乐",
+   "parser": "youtube",
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCs6eXM7s8Vl5WcECcRHc2qQ",
+   "recent": 0,
+   "parsed": 15,
+   "accepted": 0
+  },
+  {
+   "name": "Kendrick Lamar · YouTube",
+   "tier": "official",
+   "category": "音乐",
+   "parser": "youtube",
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC3lBXcrKFnFAFkfVk5WuKcQ",
+   "recent": 0,
+   "parsed": 15,
+   "accepted": 0
+  },
+  {
+   "name": "Hot Toys Official · YouTube",
+   "tier": "official",
+   "category": "收藏",
+   "parser": "youtube",
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCKrLbNdzAHs20tjNxLHcfZQ",
+   "recent": 1,
+   "parsed": 15,
+   "accepted": 1
+  },
+  {
+   "name": "INART Official · YouTube",
+   "tier": "official",
+   "category": "收藏",
+   "parser": "youtube",
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCxSSh5Ft7RekOZpFMxlV3Fw",
+   "recent": 2,
+   "parsed": 15,
+   "accepted": 2
+  },
+  {
+   "name": "Star Wars · YouTube",
+   "tier": "official",
+   "category": "银幕",
+   "parser": "youtube",
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZGYJFUizSax-yElQaFDp5Q",
+   "recent": 10,
+   "parsed": 15,
+   "accepted": 0
+  },
+  {
+   "name": "Marvel Entertainment · YouTube",
+   "tier": "official",
+   "category": "银幕",
+   "parser": "youtube",
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCvC4D8onUfXzvjTOM-dBfEA",
+   "recent": 11,
+   "parsed": 15,
+   "accepted": 1
+  },
+  {
+   "name": "Apple TV · YouTube",
+   "tier": "official",
+   "category": "银幕",
+   "parser": "youtube",
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC1Myj674wRVXB9I4c6Hm5zA",
+   "recent": 13,
+   "parsed": 15,
+   "accepted": 0
+  },
+  {
+   "name": "Sony Pictures Entertainment · YouTube",
+   "tier": "official",
+   "category": "银幕",
+   "parser": "youtube",
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCz97F7dMxBNOfGYu3rx8aCw",
+   "recent": 1,
+   "parsed": 15,
+   "accepted": 0
+  },
+  {
+   "name": "Warner Bros. · YouTube",
+   "tier": "official",
+   "category": "银幕",
+   "parser": "youtube",
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjmJDM5pRKbUlVIzDYYWb6g",
+   "recent": 7,
+   "parsed": 15,
+   "accepted": 3
+  },
+  {
+   "name": "Prime Video · YouTube",
+   "tier": "official",
+   "category": "银幕",
+   "parser": "youtube",
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCQJWtTnAHhEG5w4uN0udnUQ",
+   "recent": 15,
+   "parsed": 15,
+   "accepted": 0
+  },
+  {
+   "name": "NARUTO / BORUTO Official Channel · YouTube",
+   "tier": "official",
+   "category": "漫画",
+   "parser": "youtube",
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC03dPGSvrlMsmwtpuKFdzgg",
+   "recent": 7,
+   "parsed": 15,
+   "accepted": 0
+  },
+  {
+   "name": "SHONEN JUMP CHANNEL OFFICIAL · YouTube",
+   "tier": "official",
+   "category": "漫画",
+   "parser": "youtube",
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC47AYUs8AVU1QsT5LhpXjaw",
+   "recent": 15,
+   "parsed": 15,
+   "accepted": 1
+  },
+  {
+   "name": "LCK · YouTube",
+   "tier": "official",
+   "category": "电竞",
+   "parser": "youtube",
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCw1DsweY9b2AKGjV4kGJP1A",
+   "recent": 0,
+   "parsed": 15,
+   "accepted": 0
+  },
+  {
+   "name": "젠지 이스포츠 Gen.G Esports · YouTube",
+   "tier": "official",
+   "category": "电竞",
+   "parser": "youtube",
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCDmmbxGg8g-EBkC_ku6vybg",
+   "recent": 1,
+   "parsed": 15,
+   "accepted": 0
+  },
+  {
+   "name": "LEGO · YouTube",
+   "tier": "official",
+   "category": "联名",
+   "parser": "youtube",
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCP-Ng5SXUEt0VE-TXqRdL6g",
+   "recent": 15,
+   "parsed": 15,
+   "accepted": 0
+  },
+  {
+   "name": "Adobe · YouTube",
+   "tier": "official",
+   "category": "人工智能",
+   "parser": "youtube",
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC5_SBQbLA9Kg7Jh5GpXoP3g",
+   "recent": 1,
+   "parsed": 15,
+   "accepted": 0
+  },
+  {
+   "name": "Autodesk · YouTube",
+   "tier": "official",
+   "category": "人工智能",
+   "parser": "youtube",
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCRnX4Yc585eRTj4UvNkBM8w",
+   "recent": 3,
+   "parsed": 15,
+   "accepted": 0
+  },
+  {
+   "name": "Google DeepMind · YouTube",
+   "tier": "official",
+   "category": "人工智能",
+   "parser": "youtube",
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCP7jMXSY2xbc3KCAE0MHQ-A",
+   "recent": 0,
+   "parsed": 15,
+   "accepted": 0
+  },
+  {
+   "name": "Anthropic · YouTube",
+   "tier": "official",
+   "category": "人工智能",
+   "parser": "youtube",
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCrDwWp7EBBv4NwvScIpBDOA",
+   "recent": 0,
+   "parsed": 15,
+   "accepted": 0
+  },
+  {
+   "name": "Runway · YouTube",
+   "tier": "official",
+   "category": "人工智能",
+   "parser": "youtube",
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCUBqu_z5uP0AZhYtuyFZB3g",
+   "recent": 1,
+   "parsed": 15,
+   "accepted": 1
+  },
+  {
+   "name": "Stability AI · YouTube",
+   "tier": "official",
+   "category": "人工智能",
+   "parser": "youtube",
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCrhOqMww3ItTHOKxtYM56cg",
+   "recent": 0,
+   "parsed": 12,
+   "accepted": 0
+  }
+ ],
+ "history": [
+  {
+   "at": "2026-12-27T10:28+08:00",
+   "failures": {},
+   "received": 737,
+   "accepted": 23
+  },
+  {
+   "at": "2026-12-27T10:22+08:00",
+   "failures": {},
+   "received": 733,
+   "accepted": 23
+  }
+ ],
+ "alternatives": {
+  "X / Instagram / Facebook / 微博": "未配置公开订阅授权，不读取登录后内容。优先使用下列官网、唱片公司及 YouTube。未经核实的同名账号不入库。",
+  "星球大战 / 漫威 / X-Men / 蜘蛛侠": "Star Wars、Marvel、Sony Pictures 及 LEGO 官方频道；Jedi News、SuperHeroHype、Brickset 补充。",
+  "指环王 / 沙丘 / 基地": "Prime Video、Warner Bros.、Apple TV。仅对作品匹配的公告编稿。",
+  "火影忍者 / 咒术回战": "NARUTO 官方频道、jujutsukaisen.jp、少年 Jump。JUMP MV 等仅处理符合栏目范围的动态。",
+  "Jump 全系": "已订阅周刊少年 Jump、少年 Jump+、Jump SQ.、Young Jump 和官方频道。Ultra Jump、V Jump、最强 Jump、Jump GIGA 及其他刊物的独立页面尚未全接入，仅通过集英社公告和有 Jump 标识的专业报道补充。",
+  "Hot Toys / INART / ROCKETOYS": "前两者采用品牌频道和 INART 博客。ROCKETOYS 未核实可稳定订阅的品牌账号，以 Toyark 对应报道补充，保留媒体标签。",
+  "King Gnu / aespa / NCT 127": "Sony Music、aespa 日本及 NCT 日本官网、艺人频道。Soompi 为补充。",
+  "Drake / Kanye West / Kendrick Lamar": "艺人 YouTube 频道。频道无新稿时不从娱乐聚合补位。",
+  "Chovy / Gen.G": "Gen.G 博客、战队与 LCK 官方频道。无公开赛果依据不推断胜负。",
+  "人工智能与建筑设计": "OpenAI、Google AI、NVIDIA、Blender 官网及 Anthropic、Runway、Google DeepMind、Autodesk、Adobe、Stability AI 频道。IT之家补充。微软及其他厂商暂未单独订阅。",
+  "中国 / 美国 / 国际": "联合国新闻仅代表机构发布；BBC 中文与德国之声为媒体来源。没有多方证据时不作独立事实认定。"
+ }
+}

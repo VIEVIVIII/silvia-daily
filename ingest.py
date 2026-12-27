@@ -1,0 +1,140 @@
+"""Allowlisted, anonymous requests only. No cookies, login, or extraction from protected pages."""
+import datetime as dt
+import email.utils
+import gzip
+import html
+import json
+import re
+import urllib.parse as url
+import urllib.request as http
+import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from threading import Semaphore
+
+TZ = dt.timezone(dt.timedelta(hours=8))
+ROOT = Path(__file__).parent
+SOURCES = json.loads((ROOT/'sources.json').read_text('utf8'))
+YT = Semaphore(2)
+
+def clean(value):
+    return ' '.join(html.unescape(re.sub('<[^>]*>', ' ', value or '')).split())
+
+def host(link):
+    return (url.urlsplit(link).hostname or '').removeprefix('www.')
+
+class LocalRedirect(http.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if host(newurl)!=host(req.full_url) or not newurl.startswith('https://'):
+            raise ValueError('跨域跳转，需复核')
+        return super().redirect_request(req,fp,code,msg,headers,newurl)
+
+def get(link):
+    req=http.Request(link,headers={'User-Agent':'SilviaDaily/1.1 RSS reader'})
+    with http.build_opener(LocalRedirect).open(req,timeout=12) as r:
+        if r.peek(2)[:2]==b'\x1f\x8b':
+            stream=gzip.GzipFile(fileobj=r)
+        else:
+            stream=r
+        data=stream.read(5_000_000)
+    return data.decode('utf-8-sig')
+
+def entries(s, body):
+    kind,base=s['parser'],s['url']
+    if kind=='sony':
+        data=json.loads(body.split('(',1)[1].rsplit(')',1)[0])
+        for a in data['items']['articles']:
+            yield a['date'],a['title'],a['article'],'https://www.sonymusic.co.jp/artist/kinggnu/info/'+str(int(a['id']))
+    elif kind=='jjk':
+        for a in json.loads(body)['items']:
+            yield a['date'],a['title'],'',url.urljoin(base,a['url'])
+    elif kind=='sq':
+        for link,t,d in re.findall(r'<li><a href="([^"]+)">([^<]+)</a>\s*(\d{4}/\d+/\d+)',body):
+            yield dt.datetime.strptime(d,'%Y/%m/%d').date().isoformat(),t,'',url.urljoin(base,link)
+    elif kind=='yj':
+        for block in re.findall(r'<article class="news_box[^"]*">(.*?)</article>',body,re.S):
+            m=re.search(r'href="([^"]+)".*?datetime="([\d/]+)".*?</time></span>(.*?)</h3>',block,re.S)
+            if m:
+                yield dt.datetime.strptime(m[2],'%Y/%m/%d').date().isoformat(),m[3],'',url.urljoin(base,m[1])
+    elif kind=='jump':
+        for block in re.findall(r'<article class="c-noticeCard">(.*?)</article>',body,re.S):
+            date=re.search('datetime="([^"]+)"',block)
+            if date:
+                yield date[1],block.partition('<h3')[2].partition('>')[2].partition('</h3>')[0],'',base
+    elif kind=='aes':
+        for d,link,t in re.findall(r'postdate wf">([\d.]+)</span>\s*<a href="([^"]+)">(.*?)</a>',body,re.S):
+            yield d,t,'',link
+    elif kind=='nct':
+        for link,d,t in re.findall(r'<a href="(\./detail.php[^"]+)">[^<]*<div[^>]*></div>.*?<time>([\d.]+).*?<p><span>(.*?)</span>',body,re.S):
+            yield d,t,'',url.urljoin(base,link)
+    else:
+        if '<!ENTITY' in body.upper():
+            raise ValueError('XML 实体被拒绝')
+        root=ET.fromstring(body)
+        for e in root.iter():
+            e.tag=e.tag.split('}')[-1]
+        if kind=='youtube' and root.findtext('author/uri')!='https://www.youtube.com/channel/'+base.split('=')[-1]:
+            raise ValueError('频道编号不符')
+        for e in root.findall('.//item')+root.findall('.//entry'):
+            def field(k):
+                return (e.findtext(k) or '').strip()
+            link=field('link') or next((a.get('href','') for a in e.findall('link') if a.get('rel','alternate')=='alternate'),'')
+            yield field('published') or field('pubDate') or field('date'),field('title'),field('description') or field('summary') or field('group/description'),link
+
+def parse_date(raw):
+    if re.fullmatch(r'\d{4}[.-]\d\d[.-]\d\d',raw):
+        return dt.datetime.fromisoformat(raw.replace('.','-')).replace(tzinfo=dt.timezone(dt.timedelta(hours=9)))
+    try:
+        return dt.datetime.fromisoformat(raw)
+    except ValueError:
+        return email.utils.parsedate_to_datetime(raw)
+
+def read(s,now):
+    report=dict(name=s['name'],tier=s['tier'],category=s['category'],parser=s['parser'],url=s['url'],recent=0,parsed=0)
+    rows=[]
+    try:
+        if s['parser']=='youtube':
+            with YT:
+                raw=get(s['url'])
+        else:
+            raw=get(s['url'])
+        thumbnails={}
+        if s['parser']=='youtube':
+            for image in re.findall(r'<media:thumbnail url="(https://i[0-9]*\.ytimg\.com/vi/[\w-]{11}/hqdefault\.jpg)"',raw):
+                thumbnails[image.split('/')[-2]]=image
+        for stamp,title,detail,link in entries(s,raw):
+            try:
+                date=parse_date(stamp)
+                if not date.tzinfo or not link.startswith('https://') or host(link) not in [host(s['url']),*s.get('hosts',[])]:
+                    continue
+            except (ValueError,TypeError,OverflowError):
+                continue
+            report['parsed']+=1
+            if not 0<=(now-date).total_seconds()<7*86400:
+                continue
+            if s['parser']=='aes' and 'TOUR' in title and not detail:
+                try:
+                    detail=get(link)
+                except Exception as exc:
+                    report['warning']='详情失败 '+reason(exc)
+            video=url.parse_qs(url.urlsplit(link).query).get('v',[link.split('/')[-1]])[0]
+            rows.append(dict(image=thumbnails.get(video),source=s['name'],tier=s['tier'],category=s['category'],date=date.date().isoformat(),
+                             raw=clean(title)[:400],detail=clean(detail)[:3500],url=link,at=now.isoformat(timespec='minutes')))
+        report['recent']=len(rows)
+        if not report['parsed']:
+            report['error']='无可验证日期和同域链接'
+    except Exception as exc:
+        report['error']=reason(exc)
+    return rows,report
+
+def reason(exc):
+    return ('HTTP '+str(exc.code)) if hasattr(exc,'code') else (str(exc) if type(exc)==ValueError else type(exc).__name__)
+
+def fetch(now):
+    rows,reports=[],[]
+    with ThreadPoolExecutor(8) as pool:
+        for batch,log in pool.map(lambda s:read(s,now),SOURCES):
+            rows.extend(batch)
+            reports.append(log)
+            print(log['name'],log.get('error',log['recent']),flush=True)
+    return rows,reports
