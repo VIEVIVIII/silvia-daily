@@ -1,6 +1,6 @@
 {
  "version": "1.1",
- "checked": "2026-12-27T10:28+08:00",
+ "checked": "2026-12-27T10:30+08:00",
  "slot": "2026-12-27-am",
  "issues": [
   {
@@ -27,14 +27,16 @@
        "url": "https://www.youtube.com/watch?v=zsnASqPhxYM",
        "date": "2026-12-26",
        "status": "官方发布",
-       "collected": "2026-12-27T10:28+08:00"
+       "collected": "2026-12-27T10:28+08:00",
+       "image": "https://i3.ytimg.com/vi/zsnASqPhxYM/hqdefault.jpg"
       },
       {
        "name": "INART Official · YouTube",
        "url": "https://www.youtube.com/watch?v=ZaPKHXt-20I",
        "date": "2026-12-27",
        "status": "官方发布",
-       "collected": "2026-12-27T10:28+08:00"
+       "collected": "2026-12-27T10:28+08:00",
+       "image": "https://i3.ytimg.com/vi/ZaPKHXt-20I/hqdefault.jpg"
       }
      ]
     },
@@ -130,7 +132,8 @@
        "url": "https://www.youtube.com/watch?v=RFMoOZgcn3M",
        "date": "2026-12-24",
        "status": "官方发布",
-       "collected": "2026-12-27T10:28+08:00"
+       "collected": "2026-12-27T10:28+08:00",
+       "image": "https://i3.ytimg.com/vi/RFMoOZgcn3M/hqdefault.jpg"
       }
      ]
     },
@@ -152,7 +155,8 @@
        "url": "https://www.youtube.com/watch?v=dr8e-Ow48Cw",
        "date": "2026-12-24",
        "status": "官方发布",
-       "collected": "2026-12-27T10:28+08:00"
+       "collected": "2026-12-27T10:28+08:00",
+       "image": "https://i1.ytimg.com/vi/dr8e-Ow48Cw/hqdefault.jpg"
       }
      ]
     },
@@ -218,7 +222,8 @@
        "url": "https://www.youtube.com/watch?v=6Q3Of2bVS8E",
        "date": "2026-12-23",
        "status": "官方发布",
-       "collected": "2026-12-27T10:28+08:00"
+       "collected": "2026-12-27T10:28+08:00",
+       "image": "https://i3.ytimg.com/vi/6Q3Of2bVS8E/hqdefault.jpg"
       }
      ]
     },
@@ -284,21 +289,24 @@
        "url": "https://www.youtube.com/shorts/CNKbai3eq0A",
        "date": "2026-12-21",
        "status": "官方发布",
-       "collected": "2026-12-27T10:28+08:00"
+       "collected": "2026-12-27T10:28+08:00",
+       "image": "https://i4.ytimg.com/vi/CNKbai3eq0A/hqdefault.jpg"
       },
       {
        "name": "Warner Bros. · YouTube",
        "url": "https://www.youtube.com/shorts/SZVsnujDS6Y",
        "date": "2026-12-22",
        "status": "官方发布",
-       "collected": "2026-12-27T10:28+08:00"
+       "collected": "2026-12-27T10:28+08:00",
+       "image": "https://i4.ytimg.com/vi/SZVsnujDS6Y/hqdefault.jpg"
       },
       {
        "name": "Warner Bros. · YouTube",
        "url": "https://www.youtube.com/shorts/taN2eGogGWI",
        "date": "2026-12-22",
        "status": "官方发布",
-       "collected": "2026-12-27T10:28+08:00"
+       "collected": "2026-12-27T10:28+08:00",
+       "image": "https://i1.ytimg.com/vi/taN2eGogGWI/hqdefault.jpg"
       }
      ]
     },
@@ -390,7 +398,8 @@
        "url": "https://www.youtube.com/shorts/ZAaVDYAvi34",
        "date": "2026-12-21",
        "status": "官方发布",
-       "collected": "2026-12-27T10:28+08:00"
+       "collected": "2026-12-27T10:28+08:00",
+       "image": "https://i3.ytimg.com/vi/ZAaVDYAvi34/hqdefault.jpg"
       }
      ]
     },
@@ -700,6 +709,8 @@
   }
  ],
  "empty": false,
- "failed": [],
+ "failed": [
+  "Toyark"
+ ],
  "total": 49
 }

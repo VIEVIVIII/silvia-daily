@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-27T10:28+08:00",
+ "checked": "2026-12-27T10:30+08:00",
  "feeds": [
   {
    "name": "OpenAI",
@@ -187,9 +187,10 @@
    "category": "收藏",
    "parser": "rss",
    "url": "https://www.toyark.com/feed/",
-   "recent": 7,
-   "parsed": 10,
-   "accepted": 1
+   "recent": 0,
+   "parsed": 0,
+   "error": "HTTP 403",
+   "accepted": 0
   },
   {
    "name": "Anime News Network",
@@ -493,6 +494,14 @@
   }
  ],
  "history": [
+  {
+   "at": "2026-12-27T10:30+08:00",
+   "failures": {
+    "Toyark": "HTTP 403"
+   },
+   "received": 730,
+   "accepted": 22
+  },
   {
    "at": "2026-12-27T10:28+08:00",
    "failures": {},
