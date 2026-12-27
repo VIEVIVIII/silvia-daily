@@ -25,6 +25,8 @@ feeds = [
     ('Anime News Network', 'https://www.animenewsnetwork.com/all/rss.xml?ann-edition=us', ''),
     ('Soompi', 'https://www.soompi.com/feed', ''),
     ('Hypebeast', 'https://hypebeast.com/zh/feed', ''),
+    ('Jedi News','https://www.jedinews.com/feed/',''),
+    ('SuperHeroHype','https://www.superherohype.com/feed',''),
     ('Toyark', 'https://news.toyark.com/feed', ''),
 ]
 queries = {
@@ -98,19 +100,25 @@ def read(feed, now):
             link = field('link') or entry.find('link').get('href')
             if url.urlsplit(link).scheme not in ('http','https'):
                 continue
+            if name == 'Bing':
+                link = url.parse_qs(url.urlsplit(link).query).get('url',[''])[0]
+                if not link.startswith('https://') or not url.urlsplit(link).hostname:
+                    continue
             google = name == 'Google 新闻'
             source = field('source') or name if google else name
+            if name == 'Bing':
+                source = field('Source') or url.urlsplit(link).hostname
             title = clean(field('title')).removesuffix(' - '+source)
             if source in ('微博','抖音','百度贴吧') or re.search('粉称|帅炸|上座率|柯南|皮肤宣传|情侣装', title):
                 continue
             if hint=='世界' and not re.search('美国|美國|中国|中國|战争|戰爭|袭击|停火|冲突|衝突|灾|災|死|伤|選舉|选举|聯合國|联合国|难民|難民|法院|调查|調查|政府|制裁|经济|經濟|法案|疫情|教育|醫療|医疗|危机|危機|和平|人权|人權|[5-9]级地震',title):
                 continue
-            if google and hint=='世界' and not re.search('美国|中国',title):
+            if (google or name=='Bing') and hint=='世界' and not re.search('美国|中国',title):
                 continue
             cat = classify(title, 'OpenAI' if name=='OpenAI' else hint)
             if cat=='人工智能' and name!='OpenAI' and not re.search('生成|设计|工具|模型|图像|智能体|建模|视频|发布|开源|上线|推出|训练|推理|算力|算法|架构|渲染|建筑',title):
                 continue
-            if not cat or not title or (google and hint!=cat):
+            if not cat or not title or ((google or name=='Bing') and hint!=cat):
                 continue
             desc = clean(field('description') or field('summary'))
             if google or cat == '漫画' or len(re.findall('[一-龥]',desc)) < 8 or title.startswith(desc):
@@ -165,21 +173,45 @@ def update(db, now, articles, failures):
     db.update(checked=now.isoformat(), failed=failures, total=len(feeds), slot=issue, empty=not rows)
     return db
 
+def collect_source(feed, now):
+    name, _, hint = feed
+    try:
+        return read(feed, now), False
+    except Exception as exc:
+        if name != 'Google 新闻':
+            raise
+        print(name, hint, str(exc)[:90], 'trying Bing RSS')
+        query = {
+            '收藏':'"Hot Toys" OR INART OR ROCKETOYS',
+            '联名':'"LEGO Marvel" OR "LEGO Star Wars"',
+            '银幕':'"Marvel Studios" OR "Star Wars" trailer',
+            '电竞':'Chovy OR "Gen.G"',
+            '音乐':'aespa OR "King Gnu" OR "NCT 127" OR "Kendrick Lamar" OR Drake OR "Kanye West"',
+            '漫画':'"Shonen Jump" manga',
+        }.get(hint,queries[hint])
+        address='https://www.bing.com/news/search?'+url.urlencode(dict(q=query,format='rss'))
+        return read(('Bing',address,hint),now), True
+
 def main():
     now=dt.datetime.now(TZ)
     articles, failures=[], []
+    backups=[]
     with futures.ThreadPoolExecutor(6) as pool:
-        jobs=[(pool.submit(read,f,now),f) for f in feeds]
+        jobs=[(pool.submit(collect_source,f,now),f) for f in feeds]
         for job,(name,_,hint) in jobs:
             label=name+' '+hint
             try:
-                batch=job.result()
+                batch,backup=job.result()
+                if backup:
+                    backups.append(hint)
+                    print('Bing RSS',hint,len(batch))
                 articles.extend(batch)
                 print(label,len(batch),batch[0]['title'][:55] if batch else '')
             except Exception as exc:
                 failures.append(label.strip())
                 print(label,str(exc)[:100])
     db=update(json.loads(DB.read_text('utf8')) if DB.exists() else {},now,articles,failures)
+    db['backups']=backups
     DB.parent.mkdir(exist_ok=True)
     tmp=DB.with_suffix('.tmp')
     tmp.write_text(json.dumps(db,ensure_ascii=False,indent=1),'utf8')

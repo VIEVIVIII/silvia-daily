@@ -56,6 +56,7 @@ function render(){
   $('status').textContent=[missing,offline||!navigator.onLine?'离线或网络异常 · 使用缓存':'',
     stale?'更新可能延迟':'',db.checked?'采集于 '+db.checked.slice(0,16).replace('T',' ')+' 北京时间':'未能取报，请联网刷新',
     db.failed?.length?db.failed.length+'/'+db.total+' 路采集失败（'+db.failed.join('、')+'）':'',
+    db.backups?.length?'备用 Bing 订阅已启用（'+db.backups.join('、')+'）':'',
     db.empty?'本期暂无更新，保留上期':''].filter(Boolean).join('　·　')
   $('heading').textContent=book?'我的收藏':category==='全部'?'本期要闻':category==='收藏'?'模玩':category
   $('count').textContent=list.length+' 篇'
