@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-27T10:30+08:00",
+ "checked": "2026-12-27T20:38+08:00",
  "feeds": [
   {
    "name": "OpenAI",
@@ -157,7 +157,7 @@
    "category": "世界",
    "parser": "rss",
    "url": "https://rss.dw.com/rdf/rss-chi-all",
-   "recent": 33,
+   "recent": 34,
    "parsed": 60,
    "accepted": 0
   },
@@ -167,7 +167,7 @@
    "category": "世界",
    "parser": "rss",
    "url": "https://feeds.bbci.co.uk/zhongwen/trad/rss.xml",
-   "recent": 27,
+   "recent": 26,
    "parsed": 38,
    "accepted": 0
   },
@@ -179,7 +179,7 @@
    "url": "https://brickset.com/feed",
    "recent": 40,
    "parsed": 40,
-   "accepted": 1
+   "accepted": 0
   },
   {
    "name": "Toyark",
@@ -198,9 +198,9 @@
    "category": "漫画",
    "parser": "rss",
    "url": "https://www.animenewsnetwork.com/all/rss.xml?ann-edition=us",
-   "recent": 146,
-   "parsed": 147,
-   "accepted": 1
+   "recent": 130,
+   "parsed": 131,
+   "accepted": 0
   },
   {
    "name": "Soompi",
@@ -258,7 +258,7 @@
    "category": "音乐",
    "parser": "youtube",
    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCk2E0dbAyEJWnrN2bbQOcbg",
-   "recent": 9,
+   "recent": 10,
    "parsed": 15,
    "accepted": 0
   },
@@ -400,7 +400,7 @@
    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC47AYUs8AVU1QsT5LhpXjaw",
    "recent": 15,
    "parsed": 15,
-   "accepted": 1
+   "accepted": 0
   },
   {
    "name": "LCK · YouTube",
@@ -494,6 +494,14 @@
   }
  ],
  "history": [
+  {
+   "at": "2026-12-27T20:38+08:00",
+   "failures": {
+    "Toyark": "HTTP 403"
+   },
+   "received": 715,
+   "accepted": 19
+  },
   {
    "at": "2026-12-27T10:30+08:00",
    "failures": {
