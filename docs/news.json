@@ -209,6 +209,15 @@
      "date": "2026-12-21T16:00:00+08:00",
      "category": "漫画",
      "summary": ""
+    },
+    {
+     "title": "《黑色五叶草》第二季第13集最终话预告公布，12月26日播出时间延后20分钟",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBsNnVPSUFaZDBXN0ZxbTdxZTVjS2pWRzR6bUkwLTc4S0w5YnN1aW0wVlhTUFg0YVUxRzFrbWtLTXpqMDF3RVpZek8xdjc5VGJmSHItWk5venFQbW8?oc=5",
+     "source": "18183游戏网",
+     "via": true,
+     "date": "2026-12-21T11:43:17+08:00",
+     "category": "漫画",
+     "summary": ""
     }
    ]
   }
@@ -262,21 +271,14 @@
   "fdf75dc51287ad526668f2a0": "2026-12-27",
   "622afca459757d6d9e1323b1": "2026-12-27",
   "92514bf65023093753e3301d": "2026-12-27",
-  "062f720dc43045c97df5d0b8": "2026-12-27"
+  "062f720dc43045c97df5d0b8": "2026-12-27",
+  "791ce9fc14dcee1efe9476d8": "2026-12-27",
+  "d4e20e6f90dc82411ac9608b": "2026-12-27"
  },
- "checked": "2026-12-27T10:04:48.801617+08:00",
- "failed": [
-  "Toyark",
-  "Google 新闻 收藏",
-  "Google 新闻 联名",
-  "Google 新闻 银幕",
-  "Google 新闻 漫画",
-  "Google 新闻 音乐",
-  "Google 新闻 人工智能",
-  "Google 新闻 电竞",
-  "Google 新闻 世界"
- ],
- "total": 19,
+ "checked": "2026-12-27T10:07:40.600964+08:00",
+ "failed": [],
+ "total": 21,
  "slot": "2026-12-27-am",
- "empty": false
+ "empty": false,
+ "backups": []
 }
