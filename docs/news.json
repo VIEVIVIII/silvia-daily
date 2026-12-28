@@ -1,6 +1,6 @@
 {
  "version": "1.2",
- "checked": "2026-12-28T11:43:10+08:00",
+ "checked": "2026-12-28T11:45:35+08:00",
  "slot": "2026-12-28-am",
  "issues": [
   {
@@ -199,33 +199,33 @@
     }
    ],
    "start": "2026-12-27T22:46:33+08:00",
-   "cutoff": "2026-12-28T11:43:10+08:00",
+   "cutoff": "2026-12-28T11:45:35+08:00",
    "publishedAt": "2026-12-28T08:43:17+08:00",
    "mode": "正常出版",
    "status": "已出版 · 有新增",
    "log": {
     "slot": "2026-12-28-am",
-    "at": "2026-12-28T11:43:10+08:00",
+    "at": "2026-12-28T11:45:35+08:00",
     "status": "已出版 · 有新增",
     "mode": "正常出版",
-    "raw": 4808,
+    "raw": 5018,
     "invalid": 201,
-    "parsed": 4607,
-    "expired": 3907,
+    "parsed": 4817,
+    "expired": 4058,
     "future": 0,
-    "recent": 700,
-    "keywordRejected": 372,
-    "ruleRejected": 299,
+    "recent": 759,
+    "keywordRejected": 387,
+    "ruleRejected": 342,
     "editErrors": 0,
-    "valid": 29,
-    "duplicates": 27,
+    "valid": 30,
+    "duplicates": 30,
     "merged": 0,
     "limited": 0,
-    "added": 2,
+    "added": 0,
     "fresh": 1,
     "supplement": 6,
     "printed": 7,
-    "failed": 25
+    "failed": 11
    },
    "checks": [
     {
@@ -246,8 +246,8 @@
     }
    ],
    "coverage": {
-    "电竞": 5,
-    "SM": 9,
+    "电竞": 2,
+    "SM": 3,
     "Social Watch": 2
    }
   },
@@ -1176,28 +1176,14 @@
  ],
  "failed": [
   "aespa · YouTube",
-  "Drake · YouTube",
-  "INART Official · YouTube",
   "Star Wars · YouTube",
-  "Apple TV · YouTube",
   "Sony Pictures Entertainment · YouTube",
   "SHONEN JUMP CHANNEL OFFICIAL · YouTube",
   "LCK · YouTube",
-  "젠지 이스포츠 Gen.G Esports · YouTube",
-  "Adobe · YouTube",
-  "Runway · YouTube",
-  "SMTOWN · YouTube",
-  "TVXQ! · YouTube",
-  "SUPER JUNIOR · YouTube",
-  "SHINee · YouTube",
-  "EXO · YouTube",
   "Red Velvet · YouTube",
-  "NCT · YouTube",
-  "RIIZE · YouTube",
-  "Hearts2Hearts · YouTube",
-  "LoL Esports · YouTube",
+  "WayV · YouTube",
+  "NCT WISH · YouTube",
   "LCK Global · YouTube",
-  "LPL · YouTube",
   "weibo · 1885071285",
   "weibo · 1935396210"
  ],
