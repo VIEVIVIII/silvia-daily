@@ -1,8 +1,42 @@
 {
  "version": "1.1.1",
- "checked": "2026-12-27T22:46:33+08:00",
- "slot": "2026-12-27-pm",
+ "checked": "2026-12-28T08:43:17+08:00",
+ "slot": "2026-12-28-am",
  "issues": [
+  {
+   "id": "2026-12-28-am",
+   "version": "1.1.1",
+   "items": [],
+   "start": "2026-12-27T22:46:33+08:00",
+   "cutoff": "2026-12-28T08:43:17+08:00",
+   "publishedAt": "2026-12-28T08:43:17+08:00",
+   "mode": "正常出版",
+   "status": "已出版 · 无新增",
+   "log": {
+    "slot": "2026-12-28-am",
+    "at": "2026-12-28T08:43:17+08:00",
+    "status": "已出版 · 无新增",
+    "mode": "正常出版",
+    "raw": 3306,
+    "invalid": 0,
+    "parsed": 3306,
+    "expired": 2610,
+    "future": 0,
+    "recent": 696,
+    "keywordRejected": 483,
+    "ruleRejected": 191,
+    "editErrors": 0,
+    "valid": 22,
+    "duplicates": 22,
+    "merged": 0,
+    "limited": 0,
+    "added": 0,
+    "fresh": 0,
+    "supplement": 0,
+    "printed": 0,
+    "failed": 1
+   }
+  },
   {
    "id": "2026-12-27-pm",
    "version": "1.1.1",
@@ -926,6 +960,8 @@
    ]
   }
  ],
- "failed": [],
+ "failed": [
+  "Toyark"
+ ],
  "total": 49
 }
