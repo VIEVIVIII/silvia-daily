@@ -1,6 +1,6 @@
 {
  "version": "1.2",
- "checked": "2026-12-28T11:37:44+08:00",
+ "checked": "2026-12-28T11:43:10+08:00",
  "slot": "2026-12-28-am",
  "issues": [
   {
@@ -145,36 +145,87 @@
       }
      ],
      "section": "supplement"
+    },
+    {
+     "title": "NCT 127 公开泰容参与 MONCLER 拍摄的幕后影像",
+     "summary": "组合频道发布了泰容参与 Allure 与 MONCLER 拍摄的花絮。此次发布未作为新代言公告处理。",
+     "method": "编辑编译",
+     "event": "541d96c288602485106bf235",
+     "evidence": "https://www.youtube.com/watch?v=N-SUG-i8UZ8",
+     "category": "SM",
+     "source": "NCT 127 · YouTube",
+     "date": "2026-12-26",
+     "collected": "2026-12-28T11:43+08:00",
+     "published": "2026-12-26T21:00:16+08:00",
+     "url": "https://www.youtube.com/watch?v=N-SUG-i8UZ8",
+     "status": "官方发布",
+     "sources": [
+      {
+       "name": "NCT 127 · YouTube",
+       "url": "https://www.youtube.com/watch?v=N-SUG-i8UZ8",
+       "date": "2026-12-26",
+       "published": "2026-12-26T21:00:16+08:00",
+       "image": "https://i3.ytimg.com/vi/N-SUG-i8UZ8/hqdefault.jpg",
+       "status": "官方发布",
+       "collected": "2026-12-28T11:43+08:00"
+      }
+     ],
+     "section": "supplement"
+    },
+    {
+     "title": "NCT 127 公布巡演幕后影像",
+     "summary": "据NCT 127 的公开消息，此次巡演幕后影像涉及《NEO CITY : THE REDLINE》。",
+     "event": "2ba2d9f515bab8216e8ac354",
+     "method": "规则整理",
+     "category": "SM",
+     "source": "NCT 127 · YouTube",
+     "date": "2026-12-22",
+     "collected": "2026-12-28T11:43+08:00",
+     "published": "2026-12-22T21:05:34+08:00",
+     "url": "https://www.youtube.com/watch?v=hEdvEOqPU3I",
+     "status": "官方发布",
+     "sources": [
+      {
+       "name": "NCT 127 · YouTube",
+       "url": "https://www.youtube.com/watch?v=hEdvEOqPU3I",
+       "date": "2026-12-22",
+       "published": "2026-12-22T21:05:34+08:00",
+       "image": "https://i1.ytimg.com/vi/hEdvEOqPU3I/hqdefault.jpg",
+       "status": "官方发布",
+       "collected": "2026-12-28T11:43+08:00"
+      }
+     ],
+     "section": "supplement"
     }
    ],
    "start": "2026-12-27T22:46:33+08:00",
-   "cutoff": "2026-12-28T11:37:44+08:00",
+   "cutoff": "2026-12-28T11:43:10+08:00",
    "publishedAt": "2026-12-28T08:43:17+08:00",
    "mode": "正常出版",
    "status": "已出版 · 有新增",
    "log": {
     "slot": "2026-12-28-am",
-    "at": "2026-12-28T11:37:44+08:00",
+    "at": "2026-12-28T11:43:10+08:00",
     "status": "已出版 · 有新增",
-    "mode": "V1.2 补充采集",
-    "raw": 4468,
-    "invalid": 0,
-    "parsed": 4316,
-    "expired": 3678,
+    "mode": "正常出版",
+    "raw": 4808,
+    "invalid": 201,
+    "parsed": 4607,
+    "expired": 3907,
     "future": 0,
-    "recent": 630,
-    "keywordRejected": 349,
-    "ruleRejected": 256,
+    "recent": 700,
+    "keywordRejected": 372,
+    "ruleRejected": 299,
     "editErrors": 0,
-    "valid": 25,
-    "duplicates": 16,
-    "merged": 4,
+    "valid": 29,
+    "duplicates": 27,
+    "merged": 0,
     "limited": 0,
-    "added": 5,
+    "added": 2,
     "fresh": 1,
-    "supplement": 4,
-    "printed": 5,
-    "failed": 34
+    "supplement": 6,
+    "printed": 7,
+    "failed": 25
    },
    "checks": [
     {
@@ -195,8 +246,8 @@
     }
    ],
    "coverage": {
-    "电竞": 4,
-    "SM": 12,
+    "电竞": 5,
+    "SM": 9,
     "Social Watch": 2
    }
   },
@@ -1125,39 +1176,30 @@
  ],
  "failed": [
   "aespa · YouTube",
-  "NCT 127 · YouTube",
-  "King Gnu official YouTube channel · YouTube",
   "Drake · YouTube",
-  "Hot Toys Official · YouTube",
   "INART Official · YouTube",
   "Star Wars · YouTube",
-  "Marvel Entertainment · YouTube",
   "Apple TV · YouTube",
-  "NARUTO / BORUTO Official Channel · YouTube",
+  "Sony Pictures Entertainment · YouTube",
   "SHONEN JUMP CHANNEL OFFICIAL · YouTube",
   "LCK · YouTube",
   "젠지 이스포츠 Gen.G Esports · YouTube",
-  "LEGO · YouTube",
   "Adobe · YouTube",
-  "Autodesk · YouTube",
   "Runway · YouTube",
-  "Stability AI · YouTube",
+  "SMTOWN · YouTube",
   "TVXQ! · YouTube",
   "SUPER JUNIOR · YouTube",
-  "GIRLS' GENERATION · YouTube",
   "SHINee · YouTube",
   "EXO · YouTube",
   "Red Velvet · YouTube",
   "NCT · YouTube",
-  "NCT DREAM · YouTube",
-  "NCT WISH · YouTube",
   "RIIZE · YouTube",
   "Hearts2Hearts · YouTube",
-  "TAEYEON Official · YouTube",
   "LoL Esports · YouTube",
+  "LCK Global · YouTube",
   "LPL · YouTube",
   "weibo · 1885071285",
   "weibo · 1935396210"
  ],
- "total": 99
+ "total": 100
 }
