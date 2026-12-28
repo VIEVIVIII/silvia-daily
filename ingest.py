@@ -2,6 +2,8 @@
 import datetime as dt
 import email.utils
 import gzip
+import time
+from urllib.error import HTTPError
 import html
 import json
 import re
@@ -131,7 +133,15 @@ def read(s,now):
                 raw=get(s['url'])
         elif s['parser']=='youtube':
             with YT:
-                raw=get(s['url'])
+                try:
+                    raw=get(s['url'])
+                except HTTPError as exc:
+                    if exc.code!=503:raise
+                    delay=exc.headers.get('Retry-After','3')
+                    if not delay.isdigit() or int(delay)>8:raise
+                    report['retry']='HTTP 503'
+                    time.sleep(max(3,int(delay)))
+                    raw=get(s['url'])
         else:
             raw=get(s['url'])
         thumbnails={}

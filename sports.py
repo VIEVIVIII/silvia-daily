@@ -191,7 +191,8 @@ def collect_games(s,now,get,report):
             report['recent']+=1
             emit(league,LEAGUES[league]['label']+' · 官方排名','名次来自官方赛事页，本表不自行推断出线名额。',now.date().isoformat(),
                  digest(slug+str(places)),RIOT,table=[f'{rank}　{team}' for team,rank in places.items()],places=places,board=slug,snapshot=True)
-        report['invalid']=max(0,report['rawCount']-report['parsed'])
+        report['otherLeaguesOrUnverified']=max(0,report['rawCount']-report['parsed'])
+        report['invalid']=report['otherLeaguesOrUnverified']
         report['expired']=max(0,report['parsed']-report['recent'])
         if not report['parsed']:
             raise ValueError('页面未提供关注赛事数据')

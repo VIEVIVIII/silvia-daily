@@ -176,7 +176,7 @@ async function showAudit(){
       for(const f of feeds){
         const line=node(box,'div')
         link(line,f,f.name+' ↗')
-        node(line,'span','　'+(f.error||[f.rawCount??'—',f.parsed,f.recent,f.accepted].join(' / ')+(f.recent?'':' · 七日无有效条目'))+(f.warning?' '+f.warning:''))
+        node(line,'span','　'+(f.error||[f.rawCount??'—',f.parsed,f.recent,f.accepted].join(' / ')+(f.recent?'':' · 七日无有效条目'))+(f.retry?' · 首次 503，已重试':'')+(f.warning?' '+f.warning:''))
       }
     }
     node(box,'h4','覆盖范围与备用来源')

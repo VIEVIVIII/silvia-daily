@@ -61,7 +61,15 @@ def collect_account(s,now,get,report):
         if not accepts(s,post['text']):continue
         at=when.astimezone(now.tzinfo)
         text=post['text']
-        summary=('博主原文摘录｜'+text[:110]+('…' if len(text)>110 else '')) if text else '博主发布了媒体内容，请查看原帖。'
+        # Keep opinions attributed. Extract a complete short sentence when available.
+        sentences=[x.strip() for x in re.split(r'(?<=[。！？])',text) if x.strip()]
+        sentence=next((x for x in sentences if NEWS.search(x)),sentences[0] if sentences else '')
+        tags=re.findall(r'#([^#]{1,32})#',text)
+        subject='围绕「'+tags[0]+'」' if tags else ''
+        summary='博主'+subject+'分享了个人动态。'
+        if sentence and re.search('[一-龥]',sentence):
+            summary+=' 原帖摘录：'+sentence[:95]+('…' if len(sentence)>95 else '')
+        elif sentence:summary+=' 原帖为外文，请查看原文。'
         if post['media']:summary+=' 图片或视频见原帖。'
         rows.append(dict(source=s['name'],category=s['category'],url=post['url'],date=at.date().isoformat(),
                          published=at.isoformat(),at=now.isoformat(),tier='personal',

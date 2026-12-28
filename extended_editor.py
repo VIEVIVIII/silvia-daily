@@ -44,7 +44,7 @@ def sm(r):
     check=lambda pattern:re.search(pattern,t,re.I)
     quoted=check(r"""['"“‘『「]([^'"’”』」\n]{2,55})['"’”』」]""")
     work=quoted[1].strip() if quoted else ''
-    who='据'+n+' 的公开消息' if official else '据 '+n+' 报道'
+    who='据 '+n+' 的公开消息' if official else '据 '+n+' 报道'
     if check('rumor|reportedly|alleged|dating|scandal|논란|열애|传闻|争议|stalking|lawsuit|legal action|privacy invasion'):
         if check('denies|refutes|否认|부인'):act='否认相关传闻'
         elif check('takes legal action|提起诉讼|법적 대응'):act='就侵权问题采取法律行动'
@@ -76,6 +76,12 @@ def sm(r):
         city=check(r'\bin ([a-zA-Z ]{3,24})(?:$|[」』|,(])')
         kind='演出现场片段' if check(r'@|performance clip|live clip') else '巡演幕后影像' if check('behind') else '演唱会票务信息' if check('ticket|チケット|受付') else '巡演动态'
         loc=city[1].strip().title() if city else ''
+        venue=re.search(r'^([A-Za-z]+) Concert Behind',t,re.I)
+        if venue and work:
+            city_name={'saitama':'埼玉','tokyo':'东京','osaka':'大阪','seoul':'首尔'}.get(venue[1].lower(),venue[1])
+            ep=check(r'Ep\.\s*(\d+)')
+            suffix='第 '+ep[1]+' 集' if ep else ''
+            return story(kind,author+' 公开'+city_name+'站巡演幕后影像',author+' 发布《'+work+'》巡演'+city_name+'站的幕后记录'+suffix+'。',work+kind)
         if not work and not loc:return
         return story(kind,author+' 公布'+loc+kind,who+'，此次'+kind+('涉及《'+work+'》' if work else '涉及地点 '+loc)+'。',work+loc if work else '')
     if check('album|single|comeback|데뷔|컴백|앨범|リリース|新曲|debut'):
