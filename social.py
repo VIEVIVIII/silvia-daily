@@ -1,6 +1,7 @@
 """Public profile adapters. No cookies, session emulation or private API."""
 import datetime as dt
 import html
+import xml.etree.ElementTree as ET
 import json
 import re
 from urllib.parse import urlsplit
@@ -39,7 +40,31 @@ def weibo(config,page):
                        text=' '.join(text.split()),published=a['datePublished'],
                        url='https://weibo.com'+parsed.path,media=bool(a.get('image') or a.get('video')))
 
-ADAPTERS={'weibo':weibo}
+def youtube(config,page):
+    feed=ET.fromstring(page)
+    if feed.findtext('{*}channelId') not in (config['account'],config['account'].removeprefix('UC')):raise ValueError('频道 ID 不一致')
+    for entry in feed.findall('{*}entry'):
+        vid=entry.findtext('{*}videoId','')
+        if not re.fullmatch('[a-zA-Z0-9_-]{11}',vid) or entry.findtext('{*}channelId')!=config['account']:continue
+        short=entry.find('{*}link').get('href','').endswith('/shorts/'+vid)
+        yield dict(id=vid,name=feed.findtext('{*}title'),text=entry.findtext('{*}title',''),
+                   published=entry.findtext('{*}published'),short=short,
+                   url='https://www.youtube.com/'+('shorts/' if short else 'watch?v=')+vid)
+
+def video_copy(post):
+    kind='短视频' if post['short'] else '视频'
+    tags={'attackontitan':'进击的巨人','starwars':'星球大战','marvel':'漫威','spiderman':'蜘蛛侠',
+          'batman':'蝙蝠侠','thewalkingdead':'行尸走肉','naruto':'火影忍者','lordoftherings':'指环王'}
+    topic=next((v for k,v in tags.items() if '#'+k in post['text'].lower().split()),'')
+    price=re.search(r'\$(\d+)\b',post['text'])
+    subject=('《'+topic+'》' if topic else '')+('开箱' if '#unboxing' in post['text'].lower() else '')
+    if price:subject+='（标题提及 '+price[1]+' 美元）'
+    return dict(event=digest('youtube:'+post['id']),author=post['name'],status='个人动态',
+                title=post['name']+' 发布'+(subject or '新')+kind,
+                summary='博主在 YouTube 分享了'+('开箱' if '#unboxing' in post['text'].lower() else '')+kind+'。视频原标题：'+post['text'].split('#')[0].strip(),
+                method='频道订阅')
+
+ADAPTERS={'weibo':weibo,'youtube':youtube}
 
 def collect_account(s,now,get,report):
     if s['platform'] not in ADAPTERS:raise ValueError('尚无对应公开适配器')
@@ -60,6 +85,11 @@ def collect_account(s,now,get,report):
             continue
         if not accepts(s,post['text']):continue
         at=when.astimezone(now.tzinfo)
+        if s['platform']=='youtube':
+            rows.append(dict(source=s['name'],category=s['category'],url=post['url'],date=at.date().isoformat(),
+                             published=at.isoformat(),at=now.isoformat(),tier='personal',
+                             image='https://i.ytimg.com/vi/'+post['id']+'/hqdefault.jpg',prepared=video_copy(post)))
+            continue
         text=post['text']
         # Keep opinions attributed. Extract a complete short sentence when available.
         sentences=[x.strip() for x in re.split(r'(?<=[。！？])',text) if x.strip()]
@@ -78,4 +108,6 @@ def collect_account(s,now,get,report):
                                        summary=summary,method='原帖摘录')))
     if not report['parsed']:raise ValueError('公开页面没有可验证的原帖与发布时间')
     report.update(recent=len(rows),state='仅核查公开页',warning='仅核查公开可见的原帖，无法确认完整时间线')
+    if s['platform']=='youtube':
+        report.update(state='已核查频道',warning='仅覆盖 YouTube 订阅源中的公开视频和 Shorts')
     return rows,report

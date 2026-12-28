@@ -1,6 +1,6 @@
 {
  "version": "1.2",
- "checked": "2026-12-28T11:45:35+08:00",
+ "checked": "2026-12-28T16:31:04+08:00",
  "slot": "2026-12-28-am",
  "issues": [
   {
@@ -196,36 +196,191 @@
       }
      ],
      "section": "supplement"
+    },
+    {
+     "event": "bf5bb7a85c396ec54dd167b2",
+     "title": "《倫敦ブラッドメア》开始连载",
+     "summary": "Jump SQ. 公布《倫敦ブラッドメア》的出版或改编安排，作品将开始连载。",
+     "facts": {},
+     "published": null,
+     "category": "漫画",
+     "method": "规则整理",
+     "date": "2026-12-28",
+     "collected": "2026-12-28T16:31+08:00",
+     "source": "Jump SQ.",
+     "url": "https://jumpsq.shueisha.co.jp/sq/yokoku.html",
+     "status": "官方发布",
+     "sources": [
+      {
+       "published": null,
+       "name": "Jump SQ.",
+       "image": null,
+       "url": "https://jumpsq.shueisha.co.jp/sq/yokoku.html",
+       "date": "2026-12-28",
+       "status": "官方发布",
+       "collected": "2026-12-28T16:31+08:00"
+      }
+     ],
+     "section": "supplement"
+    },
+    {
+     "title": "aespa 公布演出现场片段",
+     "summary": "据 aespa 的公开消息，此次演出现场片段涉及《KISS N TELL (English Ver.)》。",
+     "event": "217c01bb4a1eb6235d618040",
+     "method": "规则整理",
+     "category": "SM",
+     "source": "aespa · YouTube",
+     "date": "2026-12-23",
+     "collected": "2026-12-28T16:31+08:00",
+     "published": "2026-12-23T19:00:09+08:00",
+     "url": "https://www.youtube.com/watch?v=C27BIusbHNk",
+     "status": "官方发布",
+     "sources": [
+      {
+       "name": "aespa · YouTube",
+       "url": "https://www.youtube.com/watch?v=C27BIusbHNk",
+       "date": "2026-12-23",
+       "published": "2026-12-23T19:00:09+08:00",
+       "image": "https://i4.ytimg.com/vi/C27BIusbHNk/hqdefault.jpg",
+       "status": "官方发布",
+       "collected": "2026-12-28T16:31+08:00"
+      }
+     ],
+     "section": "supplement"
+    },
+    {
+     "event": "1eb63934c9cd2b9f92ea337f",
+     "author": "The Figure Hideout",
+     "title": "The Figure Hideout 发布《进击的巨人》开箱短视频",
+     "summary": "博主在 YouTube 分享了开箱短视频。视频原标题：I DIDN’T KNOW TITANS WERE THIS SQUISHY😨",
+     "method": "频道订阅",
+     "category": "Social Watch",
+     "source": "youtube · The Figure Hideout",
+     "date": "2026-12-26",
+     "collected": "2026-12-28T16:31:04.268890+08:00",
+     "published": "2026-12-26T00:08:37+08:00",
+     "url": "https://www.youtube.com/shorts/xwg0GfIakzY",
+     "status": "个人动态",
+     "sources": [
+      {
+       "name": "youtube · The Figure Hideout",
+       "url": "https://www.youtube.com/shorts/xwg0GfIakzY",
+       "date": "2026-12-26",
+       "published": "2026-12-26T00:08:37+08:00",
+       "image": "https://i.ytimg.com/vi/xwg0GfIakzY/hqdefault.jpg",
+       "status": "个人动态",
+       "collected": "2026-12-28T16:31:04.268890+08:00"
+      }
+     ],
+     "section": "supplement"
+    },
+    {
+     "event": "074df406e35cd39d2a7ab8f9",
+     "author": "The Figure Hideout",
+     "title": "The Figure Hideout 发布《进击的巨人》开箱（标题提及 450 美元）短视频",
+     "summary": "博主在 YouTube 分享了开箱短视频。视频原标题：I CAN’T STOP SQUEEZING THIS $450 TITAN😳",
+     "method": "频道订阅",
+     "category": "Social Watch",
+     "source": "youtube · The Figure Hideout",
+     "date": "2026-12-25",
+     "collected": "2026-12-28T16:31:04.268890+08:00",
+     "published": "2026-12-25T12:00:11+08:00",
+     "url": "https://www.youtube.com/shorts/YhIOrnOYTVI",
+     "status": "个人动态",
+     "sources": [
+      {
+       "name": "youtube · The Figure Hideout",
+       "url": "https://www.youtube.com/shorts/YhIOrnOYTVI",
+       "date": "2026-12-25",
+       "published": "2026-12-25T12:00:11+08:00",
+       "image": "https://i.ytimg.com/vi/YhIOrnOYTVI/hqdefault.jpg",
+       "status": "个人动态",
+       "collected": "2026-12-28T16:31:04.268890+08:00"
+      }
+     ],
+     "section": "supplement"
+    },
+    {
+     "event": "17f3ec950f3386007786384d",
+     "author": "The Figure Hideout",
+     "title": "The Figure Hideout 发布《星球大战》开箱短视频",
+     "summary": "博主在 YouTube 分享了开箱短视频。视频原标题：BALD LUKE IS PURE UNCANNY VALLEY🧑‍🦲",
+     "method": "频道订阅",
+     "category": "Social Watch",
+     "source": "youtube · The Figure Hideout",
+     "date": "2026-12-24",
+     "collected": "2026-12-28T16:31:04.268890+08:00",
+     "published": "2026-12-24T00:55:25+08:00",
+     "url": "https://www.youtube.com/shorts/eWsM9ZZ563s",
+     "status": "个人动态",
+     "sources": [
+      {
+       "name": "youtube · The Figure Hideout",
+       "url": "https://www.youtube.com/shorts/eWsM9ZZ563s",
+       "date": "2026-12-24",
+       "published": "2026-12-24T00:55:25+08:00",
+       "image": "https://i.ytimg.com/vi/eWsM9ZZ563s/hqdefault.jpg",
+       "status": "个人动态",
+       "collected": "2026-12-28T16:31:04.268890+08:00"
+      }
+     ],
+     "section": "supplement"
+    },
+    {
+     "event": "863aac1142d602b6d457aaa0",
+     "author": "The Figure Hideout",
+     "title": "The Figure Hideout 发布《漫威》开箱（标题提及 270 美元）短视频",
+     "summary": "博主在 YouTube 分享了开箱短视频。视频原标题：$270 BIG POTATO PROBLEM SOLVER🥔",
+     "method": "频道订阅",
+     "category": "Social Watch",
+     "source": "youtube · The Figure Hideout",
+     "date": "2026-12-22",
+     "collected": "2026-12-28T16:31:04.268890+08:00",
+     "published": "2026-12-22T20:00:33+08:00",
+     "url": "https://www.youtube.com/shorts/fy2Ec7db9Z0",
+     "status": "个人动态",
+     "sources": [
+      {
+       "name": "youtube · The Figure Hideout",
+       "url": "https://www.youtube.com/shorts/fy2Ec7db9Z0",
+       "date": "2026-12-22",
+       "published": "2026-12-22T20:00:33+08:00",
+       "image": "https://i.ytimg.com/vi/fy2Ec7db9Z0/hqdefault.jpg",
+       "status": "个人动态",
+       "collected": "2026-12-28T16:31:04.268890+08:00"
+      }
+     ],
+     "section": "supplement"
     }
    ],
    "start": "2026-12-27T22:46:33+08:00",
-   "cutoff": "2026-12-28T11:45:35+08:00",
+   "cutoff": "2026-12-28T16:31:04+08:00",
    "publishedAt": "2026-12-28T08:43:17+08:00",
    "mode": "正常出版",
    "status": "已出版 · 有新增",
    "log": {
     "slot": "2026-12-28-am",
-    "at": "2026-12-28T11:45:35+08:00",
+    "at": "2026-12-28T16:31:04+08:00",
     "status": "已出版 · 有新增",
-    "mode": "正常出版",
-    "raw": 5018,
+    "mode": "增量更新",
+    "raw": 5172,
     "invalid": 201,
-    "parsed": 4817,
-    "expired": 4058,
+    "parsed": 4971,
+    "expired": 4152,
     "future": 0,
-    "recent": 759,
-    "keywordRejected": 387,
-    "ruleRejected": 342,
+    "recent": 812,
+    "keywordRejected": 401,
+    "ruleRejected": 374,
     "editErrors": 0,
-    "valid": 30,
-    "duplicates": 30,
+    "valid": 37,
+    "duplicates": 31,
     "merged": 0,
     "limited": 0,
-    "added": 0,
+    "added": 6,
     "fresh": 1,
-    "supplement": 6,
-    "printed": 7,
-    "failed": 11
+    "supplement": 12,
+    "printed": 13,
+    "failed": 2
    },
    "checks": [
     {
@@ -243,12 +398,75 @@
      "note": null,
      "count": 0,
      "mode": "A"
+    },
+    {
+     "name": "youtube · The Figure Hideout",
+     "url": "https://www.youtube.com/channel/UC1XXc1NF9-wnDpkO82tWJ9g",
+     "error": null,
+     "note": "仅覆盖 YouTube 订阅源中的公开视频和 Shorts",
+     "count": 4,
+     "mode": "A"
     }
    ],
    "coverage": {
-    "电竞": 2,
-    "SM": 3,
+    "电竞": 0,
+    "SM": 0,
     "Social Watch": 2
+   },
+   "concerts": {
+    "items": [
+     {
+      "artist": "Ari Hicks",
+      "city": "上海",
+      "venue": "星临天下 Star World",
+      "day": "2027-01-27",
+      "url": "https://www.livenation.cn/event/ari-hicks-everything-but-tour-2027-shanghai-tickets-edp1715957"
+     },
+     {
+      "artist": "Ari Hicks",
+      "city": "广州",
+      "venue": "SD Livehouse",
+      "day": "2027-01-29",
+      "url": "https://www.livenation.cn/event/ari-hicks-everything-but-tour-2027-guangzhou-tickets-edp1715960"
+     },
+     {
+      "artist": "Ari Hicks",
+      "city": "深圳",
+      "venue": "B10现场",
+      "day": "2027-01-30",
+      "url": "https://www.livenation.cn/event/ari-hicks-everything-but-tour-2027-shenzhen-tickets-edp1715962"
+     },
+     {
+      "artist": "Jeff Bernat",
+      "city": "上海",
+      "venue": "MODERN SKY LAB",
+      "day": "2027-02-25",
+      "url": "https://www.livenation.cn/event/jeff-bernat-luv-language-shanghai-tickets-edp1730703"
+     },
+     {
+      "artist": "Jeff Bernat",
+      "city": "广州",
+      "venue": "太空间Livehouse",
+      "day": "2027-02-27",
+      "url": "https://www.livenation.cn/event/jeff-bernat-luv-language-guangzhou-tickets-edp1730705"
+     },
+     {
+      "artist": "beabadoobee",
+      "city": "上海",
+      "venue": "回响之地 Music Park",
+      "day": "2027-04-07",
+      "url": "https://www.livenation.cn/event/beabadoobee-the-powerlines-tour-shanghai-tickets-edp1719268"
+     },
+     {
+      "artist": "Tori Kelly",
+      "city": "上海",
+      "venue": "GT·CH8 LIVE",
+      "day": "2027-06-12",
+      "url": "https://www.livenation.cn/event/tori-kelly-shanghai-shanghai-tickets-edp1731780"
+     }
+    ],
+    "note": null,
+    "at": "2026-12-28T16:31:04+08:00"
    }
   },
   {
@@ -1175,17 +1393,8 @@
   }
  ],
  "failed": [
-  "aespa · YouTube",
-  "Star Wars · YouTube",
-  "Sony Pictures Entertainment · YouTube",
-  "SHONEN JUMP CHANNEL OFFICIAL · YouTube",
-  "LCK · YouTube",
-  "Red Velvet · YouTube",
-  "WayV · YouTube",
-  "NCT WISH · YouTube",
-  "LCK Global · YouTube",
   "weibo · 1885071285",
   "weibo · 1935396210"
  ],
- "total": 100
+ "total": 102
 }

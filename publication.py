@@ -67,7 +67,7 @@ def update(db,now,articles,reports,mode='正常出版'):
         for row in i['items']:
             if row.get('places'):boards.setdefault(row['board'],row['places'])
     for a in articles:
-        if a.get('author') and a.get('published') and datetime.fromisoformat(a['published'])<=start:
+        if a.get('author') and a.get('method')!='频道订阅' and a.get('published') and datetime.fromisoformat(a['published'])<=start:
             limited+=1
             continue
         if a.get('places') and a['board'] in boards:
@@ -108,6 +108,9 @@ def update(db,now,articles,reports,mode='正常出版'):
              valid=len(articles),duplicates=duplicates,merged=merged,limited=limited,added=len(current)-before,
              fresh=fresh,supplement=len(current)-fresh,printed=len(current),failed=len(failed))
     issue['checks']=[dict(name=r['name'],url=r['url'],error=r.get('error'),note=r.get('warning'),count=r.get('accepted',0),mode=r.get('mode','A')) for r in reports if r.get('parser')=='social']
+    for report in reports:
+        if report.get('parser')=='concerts':
+            issue['concerts']=dict(items=report.get('plans',[]),note=report.get('error') or report.get('warning'),at=stamp(now))
     issue['coverage']={c:sum(1 for r in reports if r.get('category')==c and r.get('error')) for c in ('电竞','SM','Social Watch')}
     issue.update(status=status,cutoff=stamp(now),log=log)
     db.update(version='1.2',slot=issue['id'],checked=stamp(now),issues=issues[:180],failed=failed,total=len(reports))

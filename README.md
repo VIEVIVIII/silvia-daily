@@ -48,3 +48,8 @@ social.json 每项有 platform、account、url、enabled、mode 和 keywords。�
 
 docs/preferences.js 使用本机配置独立管理字号、主题、报头、栏目，提供 exportProfile / importProfile 接口，不包含新闻、收藏或凭据。界面目前开放三档字号及深浅色。没有登录或跨设备同步。发布到同一站点的用户共享公开数据库。
 
+
+### Social Watch 与大陆演出
+
+在 social.json 中用 youtube 和完整频道 ID 订阅官方 Atom，按视频 ID 去重，首次及漏采补录最多七天。K-POP 沿用旧栏目键 SM。
+音乐日程从 Live Nation 中国首页及同巡演场次读取，只列明日起的大陆城市。foreign_artists.json 以主办方艺人编号关联经公开履历核查的姓名。新主唱先进入 sources.json 的 pending，人工核实后再加入。日程按期保存，不用演出日期代替发稿时间。每轮最多读取 24 个详情页，超时或缺页会标注。

@@ -36,6 +36,7 @@ function link(parent,a,text){
   const n=node(parent,'a',text)
   n.href=a.url;n.target='_blank';n.rel='noopener noreferrer'
 }
+const sectionName=c=>c==='SM'?'K-POP':c==='收藏'?'模玩':c
 function render(){
   const rows=book?saved:(issue?.items||[]).filter(a=>Preferences.sections().includes(a.category))
   const list=rows.filter(a=>category==='全部'||category===a.category||a.tags?.includes(category))
@@ -46,7 +47,7 @@ function render(){
   const nav=document.querySelector('nav')
   nav.replaceChildren()
   for(const c of ['全部',...Preferences.sections()]){
-    const b=node(nav,'button',c==='收藏'?'模玩':c)
+    const b=node(nav,'button',sectionName(c))
     press(b,c===category)
     b.onclick=()=>{category=c;render()}
   }
@@ -56,12 +57,26 @@ function render(){
     db.failed?.length?db.failed.length+'/'+db.total+' 路未能核查，详见记录':'',
     !book&&issue?.log?issue.mode+' · '+(issue.status==='已出版 · 有新增'?'已出版':issue.status)+' · 新增 '+issue.log.fresh+' 篇 · 七日补充 '+issue.log.supplement+' 篇':'',
     !book&&issue?.start?'本期窗口 '+issue.start.slice(5,16).replace('T',' ')+' 至 '+issue.cutoff.slice(5,16).replace('T',' '):''].filter(Boolean).join('　·　')
-  $('heading').textContent=book?'我的收藏':category==='全部'?'本期要闻':category==='收藏'?'模玩':category
+  $('heading').textContent=book?'我的收藏':category==='全部'?'本期要闻':sectionName(category)
   $('count').textContent=list.length+' 篇'
   const accounts=$('accounts')
   accounts.replaceChildren()
   const social=!book&&category==='Social Watch'
   const checks=issue?.checks||[]
+  if(!book&&category==='音乐'&&issue?.concerts){
+    const calendar=issue.concerts
+    const today=new Date(Date.now()+8*3600000).toISOString().slice(0,10)
+    const plans=calendar.items.filter(x=>x.day>today)
+    if(plans.length)$('count').textContent=plans.length+' 场'+(list.length?' · '+list.length+' 篇':'')
+    node(accounts,'strong','外籍艺人 · 中国大陆演出')
+    node(accounts,'div','Live Nation 中国 · '+calendar.at.slice(0,10)+' 核查 · 仅列明日起场次，以主办方最新公告为准')
+    for(const x of plans){
+      const line=node(accounts,'div')
+      link(line,x,[x.day,x.artist,x.city,x.venue].join(' · ')+' ↗')
+    }
+    if(calendar.note)node(accounts,'p','未能完整核查 · '+calendar.note)
+    else if(!plans.length)node(accounts,'p','本期未收录后续场次。')
+  }
   if(social){
     node(accounts,'p','博主个人动态 · 仅核查公开原帖')
     for(const account of checks){
@@ -84,7 +99,7 @@ function render(){
     const item=node(box,'article')
     item.dataset.section=a.section||'archive'
     const meta=node(item,'div');meta.className='meta'
-    node(meta,'span',String(i+1).padStart(2,'0')+'　/　'+(a.category==='收藏'?'模玩':a.category))
+    node(meta,'span',String(i+1).padStart(2,'0')+'　/　'+sectionName(a.category))
     node(meta,'span',(a.snapshot?'赛事快照 · ':a.section==='supplement'?'七日补充 · ':a.section==='new'?'本期新增 · ':'')+(a.status?a.status+' · '+a.method:'V1.0 存档'))
     const b=node(meta,'button')
     const has=saved.some(x=>same(x,a))
@@ -130,6 +145,7 @@ function render(){
     link(by,a,a.source+(a.via?' · 经 Google 新闻':'')+' ↗')
   })
   $('end').textContent=list.length?'—　'+(book?'收藏已读完':'本期读毕')+'，谢谢阅读。　—':book?'这里暂无收藏。':issue&&!rows.length?(issue.status?.includes('部分未核查')?'本期已出版，已核查来源没有可刊登的新稿。':issue.status?.includes('采集不可用')?'本期已出版，采集未成功，无法判断是否有新增。':issue.status?.includes('未运行')?'本期已补建，原定采集未运行。':'本期已出版，没有符合收录条件的新消息。'):'本栏目暂无报道。'
+  if(!book&&!list.length&&category==='音乐'&&issue?.concerts)$('end').textContent='本期暂无其他音乐报道。'
   if(!list.length&&social)$('end').textContent=!checks.length||checks.some(x=>x.error)?'核查不完整，无法确认是否有新博文。':'已核查的公开内容中没有新增匹配项。'
   if(!list.length&&!book&&!social&&issue?.coverage?.[category])$('end').textContent='当前没有可刊登的稿件，部分信源未能核查。'
 }
@@ -176,6 +192,10 @@ async function showAudit(){
       for(const f of feeds){
         const line=node(box,'div')
         link(line,f,f.name+' ↗')
+        if(f.parser==='concerts'&&!f.error){
+          node(line,'span','　核查 '+f.parsed+' / '+f.rawCount+' · 收录 '+f.plans.length+' 场 · 艺人待核 '+f.pending.length+' 位 '+(f.warning||''))
+          continue
+        }
         node(line,'span','　'+(f.error||[f.rawCount??'—',f.parsed,f.recent,f.accepted].join(' / ')+(f.recent?'':' · 七日无有效条目'))+(f.retry?' · 首次 503，已重试':'')+(f.warning?' '+f.warning:''))
       }
     }

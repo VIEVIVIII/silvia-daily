@@ -20,7 +20,8 @@ SOURCES = json.loads((ROOT/'sources.json').read_text('utf8'))
 SOURCES+=json.loads((ROOT/'extended.json').read_text('utf8'))
 for account in json.loads((ROOT/'social.json').read_text('utf8')):
     if account.get('enabled',True):
-        SOURCES.append(dict(account,name=account['platform']+' · '+account['account'],category='Social Watch',tier='personal',parser='social'))
+        SOURCES.append(dict(account,name=account['platform']+' · '+account.get('label',account['account']),category='Social Watch',tier='personal',parser='social'))
+SOURCES.append(dict(name='Live Nation 中国',url='https://www.livenation.cn/',tier='official',category='音乐',parser='concerts'))
 from sports import feeds as game_feeds
 SOURCES+=game_feeds(dt.datetime.now(TZ).year)
 YT = Semaphore(2)
@@ -124,7 +125,13 @@ def read(s,now):
     try:
         if s['parser']=='social':
             from social import collect_account
+            report['url']=s.get('profile',s['url'])
+            if s['platform']=='youtube':
+                with YT:return collect_account(s,now,get,report)
             return collect_account(s,now,get,report)
+        if s['parser']=='concerts':
+            from concerts import calendar
+            return calendar(s,now,get,report)
         if s['parser'] in ('riot','gol'):
             from sports import collect_games
             return collect_games(s,now,get,report)

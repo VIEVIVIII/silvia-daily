@@ -14,5 +14,15 @@
     "mode": "A",
     "keywords": [],
     "enabled": true
+  },
+  {
+    "platform": "youtube",
+    "account": "UC1XXc1NF9-wnDpkO82tWJ9g",
+    "label": "The Figure Hideout",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC1XXc1NF9-wnDpkO82tWJ9g",
+    "profile": "https://www.youtube.com/channel/UC1XXc1NF9-wnDpkO82tWJ9g",
+    "mode": "A",
+    "keywords": [],
+    "enabled": true
   }
 ]
