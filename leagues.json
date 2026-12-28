@@ -1,0 +1,37 @@
+{
+  "lck": {
+    "label": "LCK",
+    "events": [
+      "LCK Cup {year}",
+      "LCK {year} Rounds 1-2",
+      "LCK {year} Road to MSI",
+      "LCK {year} Rounds 3-4",
+      "LCK {year} Season Play-In",
+      "LCK {year} Season Playoffs"
+    ]
+  },
+  "lpl": {
+    "label": "LPL",
+    "events": [
+      "LPL {year} Split 1",
+      "LPL {year} Split 1 Playoffs",
+      "LPL {year} Split 2",
+      "LPL {year} Split 2 Playoffs",
+      "LPL {year} Split 3",
+      "LPL {year} Grand Finals",
+      "LPL {year} Regional Finals"
+    ]
+  },
+  "first_stand": {
+    "label": "First Stand 全球先锋赛",
+    "events": [
+      "{year} First Stand"
+    ]
+  },
+  "msi": {
+    "label": "MSI 季中冠军赛",
+    "events": [
+      "MSI {year}"
+    ]
+  }
+}

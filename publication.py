@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 from ingest import TZ
 from editor import OFF, MEDIA, UNVERIFIED
 
-RANK={OFF:0, MEDIA:1, UNVERIFIED:2}
+RANK={OFF:0, MEDIA:1, UNVERIFIED:2,"个人动态":3}
 STEP=timedelta(hours=12)
 
 def floor_slot(now):
@@ -19,7 +19,7 @@ def stamp(value):
 def edition(issues,slot,now,mode):
     previous=next((i for i in issues if i['id']==ident(slot-STEP) and i.get('version')),None)
     start=(previous or {}).get('cutoff') or stamp(slot-STEP)
-    return dict(id=ident(slot),version='1.1.1',items=[],start=start,cutoff=stamp(now),
+    return dict(id=ident(slot),version='1.2',items=[],start=start,cutoff=stamp(now),
                 publishedAt=stamp(now),mode=mode,status='已出版 · 无新增')
 
 def collapse(old,new):
@@ -51,6 +51,7 @@ def update(db,now,articles,reports,mode='正常出版'):
     if not issues or issues[0]['id']!=ident(slot) or not issues[0].get('version'):
         issues.insert(0,edition(issues,slot,now,mode))
     issue=issues[0]
+    issue['version']='1.2'
     issue.setdefault('start',stamp(slot-STEP))
     issue.setdefault('publishedAt',stamp(now))
     issue.setdefault('mode',mode)
@@ -61,9 +62,21 @@ def update(db,now,articles,reports,mode='正常出版'):
     prior={(s['url'],s['date'],a['title'] if s['name']=='周刊少年 Jump' else '') for i in issues for a in i['items'] for s in a.get('sources',[])}
     pool={}
     duplicates=merged=limited=0
+    boards={}
+    for i in issues:
+        for row in i['items']:
+            if row.get('places'):boards.setdefault(row['board'],row['places'])
     for a in articles:
+        if a.get('author') and a.get('published') and datetime.fromisoformat(a['published'])<=start:
+            limited+=1
+            continue
+        if a.get('places') and a['board'] in boards:
+            old=boards[a['board']]
+            moves=[team+' '+str(old[team])+' → '+str(rank) for team,rank in a['places'].items() if team in old and old[team]!=rank]
+            if moves:a['summary']+=' 排名变化：'+'、'.join(moves)+'。'
+
         key=a['event']
-        if key in known or (a['url'],a['date'],a['title'] if a['source']=='周刊少年 Jump' else '') in prior:
+        if key in known or (not (a.get('league') or a.get('author')) and (a['url'],a['date'],a['title'] if a['source']=='周刊少年 Jump' else '') in prior):
             duplicates+=1
         elif key in pool:
             collapse(pool[key],a)
@@ -72,12 +85,14 @@ def update(db,now,articles,reports,mode='正常出版'):
             pool[key]=a
     for a in pool.values():
         when=a.get('published')
-        a['section']='new' if when and start<datetime.fromisoformat(when)<=now else 'supplement'
+        a['section']='new' if a.get('snapshot') or (when and start<datetime.fromisoformat(when)<=now) else 'supplement'
     ordered=sorted(pool.values(),key=lambda a:a.get('published') or a['date'],reverse=True)
     ordered.sort(key=lambda a:(a['section']!='new',RANK[a['status']]))
     before=len(current)
     for a in ordered:
-        if len(current)>=24 or sum(b['category']==a['category'] for b in current)>=5:
+        classic=[b for b in current if b['category'] not in ('SM','Social Watch','电竞')]
+        capped=a['category'] not in ('SM','Social Watch','电竞') and (len(classic)>=24 or sum(b['category']==a['category'] for b in classic)>=5)
+        if capped:
             limited+=1
         else:current.append(a)
     current.sort(key=lambda a:a.get('section')=='supplement')
@@ -85,13 +100,16 @@ def update(db,now,articles,reports,mode='正常出版'):
     outage=not reports or len(failed)==len(reports)
     fresh=sum(a.get('section')=='new' for a in current)
     status='已出版 · '+('采集不可用' if outage else '有新增' if fresh else '仅七日补充' if current else '无新增')
+    if failed and not outage and not current:status='已出版 · 部分未核查'
     total=lambda k:sum(r.get(k,0) for r in reports)
     log=dict(slot=issue['id'],at=stamp(now),status=status,mode=mode,raw=total('rawCount'),invalid=total('invalid'),
              parsed=total('parsed'),expired=total('expired'),future=total('future'),recent=total('recent'),
              keywordRejected=total('keywordRejected'),ruleRejected=total('ruleRejected'),editErrors=total('editErrors'),
              valid=len(articles),duplicates=duplicates,merged=merged,limited=limited,added=len(current)-before,
              fresh=fresh,supplement=len(current)-fresh,printed=len(current),failed=len(failed))
+    issue['checks']=[dict(name=r['name'],url=r['url'],error=r.get('error'),note=r.get('warning'),count=r.get('accepted',0),mode=r.get('mode','A')) for r in reports if r.get('parser')=='social']
+    issue['coverage']={c:sum(1 for r in reports if r.get('category')==c and r.get('error')) for c in ('电竞','SM','Social Watch')}
     issue.update(status=status,cutoff=stamp(now),log=log)
-    db.update(version='1.1.1',slot=issue['id'],checked=stamp(now),issues=issues[:180],failed=failed,total=len(reports))
+    db.update(version='1.2',slot=issue['id'],checked=stamp(now),issues=issues[:180],failed=failed,total=len(reports))
     db.pop('empty',None)
     return db

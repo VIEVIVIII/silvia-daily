@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 from ingest import fetch, ROOT, TZ, SOURCES
 from editor import edit, digest, REVIEWED
+from extended_editor import extended
 from publication import update,stamp
 
 DB=ROOT/'docs/news.json'
@@ -34,6 +35,13 @@ def compile_rows(rows,reports):
     for row in rows:
         report=feeds[row['source']]
         try:
+            if 'prepared' in row or row['category'] in ('SM','电竞','音乐'):
+                draft=extended(row)
+                if draft:
+                    articles.append(draft)
+                    report['accepted']+=1
+                else:report['ruleRejected']+=1
+                continue
             key=digest(row['url']+'|'+row['raw'])
             if key not in REVIEWED and not re.search(TOPICS[row['category']],row['raw'],re.I):
                 report['keywordRejected']+=1

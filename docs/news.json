@@ -1,40 +1,203 @@
 {
- "version": "1.1.1",
- "checked": "2026-12-28T08:43:17+08:00",
+ "version": "1.2",
+ "checked": "2026-12-28T11:37:44+08:00",
  "slot": "2026-12-28-am",
  "issues": [
   {
    "id": "2026-12-28-am",
-   "version": "1.1.1",
-   "items": [],
+   "version": "1.2",
+   "items": [
+    {
+     "title": "SM 新男团 XTNS 将以九人阵容出道",
+     "summary": "据 Soompi 转述 SM 的公告，XTNS 将于 1 月 11 日出道。报道同时披露了组合成员名单。",
+     "method": "编辑编译",
+     "event": "2d56daf55675a1de0ee05149",
+     "evidence": "https://www.soompi.com/article/1900651wpp/watch-sms-new-boy-group-xtns-launches-tiktok-account-with-debut-teasers",
+     "category": "SM",
+     "source": "Soompi",
+     "date": "2026-12-27",
+     "collected": "2026-12-28T11:37+08:00",
+     "published": "2026-12-27T23:59:40+08:00",
+     "url": "https://www.soompi.com/article/1900651wpp/watch-sms-new-boy-group-xtns-launches-tiktok-account-with-debut-teasers",
+     "status": "媒体报道",
+     "sources": [
+      {
+       "name": "Soompi",
+       "url": "https://www.soompi.com/article/1900651wpp/watch-sms-new-boy-group-xtns-launches-tiktok-account-with-debut-teasers",
+       "date": "2026-12-27",
+       "published": "2026-12-27T23:59:40+08:00",
+       "image": null,
+       "status": "媒体报道",
+       "collected": "2026-12-28T11:37+08:00"
+      }
+     ],
+     "section": "new"
+    },
+    {
+     "title": "WayV 公开上海站两段巡演影像",
+     "summary": "WayV 发布了上海站《主场》和《鸢》的现场视频，后者包含开场段落。",
+     "method": "编辑编译",
+     "event": "4ce73c9ce8f2ab133f9007a5",
+     "evidence": "https://www.youtube.com/watch?v=cGtqXgcts2k",
+     "category": "SM",
+     "source": "WayV · YouTube",
+     "date": "2026-12-26",
+     "collected": "2026-12-28T11:37+08:00",
+     "published": "2026-12-26T20:00:02+08:00",
+     "url": "https://www.youtube.com/watch?v=cGtqXgcts2k",
+     "status": "官方发布",
+     "sources": [
+      {
+       "name": "WayV · YouTube",
+       "url": "https://www.youtube.com/watch?v=09a_NNX6i1k",
+       "date": "2026-12-26",
+       "published": "2026-12-26T20:00:02+08:00",
+       "image": "https://i1.ytimg.com/vi/09a_NNX6i1k/hqdefault.jpg",
+       "status": "官方发布",
+       "collected": "2026-12-28T11:37+08:00"
+      },
+      {
+       "name": "WayV · YouTube",
+       "url": "https://www.youtube.com/watch?v=cGtqXgcts2k",
+       "date": "2026-12-27",
+       "published": "2026-12-27T20:00:15+08:00",
+       "image": "https://i4.ytimg.com/vi/cGtqXgcts2k/hqdefault.jpg",
+       "status": "官方发布",
+       "collected": "2026-12-28T11:37+08:00"
+      }
+     ],
+     "section": "supplement"
+    },
+    {
+     "title": "NCT JNJM 更新日本首支单曲预订安排",
+     "summary": "日本官网公布《Toxic Heart》发行活动日程，并增加了 mu-mo SHOP 的抽选名额和申请时段。",
+     "method": "编辑编译",
+     "event": "33e0eddd5652e6ee66630981",
+     "evidence": "https://nct-jp.net/news/detail.php?id=1137553",
+     "category": "SM",
+     "source": "NCT 日本",
+     "date": "2026-12-26",
+     "collected": "2026-12-28T11:37+08:00",
+     "published": null,
+     "url": "https://nct-jp.net/news/detail.php?id=1137553",
+     "status": "官方发布",
+     "sources": [
+      {
+       "name": "NCT 日本",
+       "url": "https://nct-jp.net/news/detail.php?id=1137553",
+       "date": "2026-12-26",
+       "published": null,
+       "image": null,
+       "status": "官方发布",
+       "collected": "2026-12-28T11:37+08:00"
+      }
+     ],
+     "section": "supplement"
+    },
+    {
+     "title": "RIIZE 成灿参与主持 SBS 歌谣大战首日演出",
+     "summary": "据 Soompi 报道，12 月 24 日的首日活动在韩国 KINTEX 举行，成灿与 TXT 的然竣、IVE 的安宥真共同主持。",
+     "method": "编辑编译",
+     "event": "d4d7f4fed1813982da0658b5",
+     "evidence": "https://www.soompi.com/article/1900274wpp/watch-performances-from-2026-sbs-gayo-daejeon-day-1",
+     "category": "SM",
+     "source": "Soompi",
+     "date": "2026-12-24",
+     "collected": "2026-12-28T11:37+08:00",
+     "published": "2026-12-25T00:06:47+08:00",
+     "url": "https://www.soompi.com/article/1900274wpp/watch-performances-from-2026-sbs-gayo-daejeon-day-1",
+     "status": "媒体报道",
+     "sources": [
+      {
+       "name": "Soompi",
+       "url": "https://www.soompi.com/article/1900274wpp/watch-performances-from-2026-sbs-gayo-daejeon-day-1",
+       "date": "2026-12-24",
+       "published": "2026-12-25T00:06:47+08:00",
+       "image": null,
+       "status": "媒体报道",
+       "collected": "2026-12-28T11:37+08:00"
+      }
+     ],
+     "section": "supplement"
+    },
+    {
+     "title": "Hearts2Hearts 的《RUDE!》入选 NME 年度歌曲榜",
+     "summary": "Soompi 报道，NME 发布了 2026 年度 50 首歌曲名单，Hearts2Hearts 与 KiiiKiii 均有作品入选。",
+     "method": "编辑编译",
+     "event": "a13a9bd5c5725cba1daebe35",
+     "evidence": "https://www.soompi.com/article/1900036wpp/hearts2hearts-and-kiiikiii-make-nmes-the-50-best-songs-of-2026-list",
+     "category": "SM",
+     "source": "Soompi · hearts2hearts",
+     "date": "2026-12-23",
+     "collected": "2026-12-28T11:37+08:00",
+     "published": "2026-12-24T03:37:20+08:00",
+     "url": "https://www.soompi.com/article/1900036wpp/hearts2hearts-and-kiiikiii-make-nmes-the-50-best-songs-of-2026-list",
+     "status": "媒体报道",
+     "sources": [
+      {
+       "name": "Soompi · hearts2hearts",
+       "url": "https://www.soompi.com/article/1900036wpp/hearts2hearts-and-kiiikiii-make-nmes-the-50-best-songs-of-2026-list",
+       "date": "2026-12-23",
+       "published": "2026-12-24T03:37:20+08:00",
+       "image": null,
+       "status": "媒体报道",
+       "collected": "2026-12-28T11:37+08:00"
+      }
+     ],
+     "section": "supplement"
+    }
+   ],
    "start": "2026-12-27T22:46:33+08:00",
-   "cutoff": "2026-12-28T08:43:17+08:00",
+   "cutoff": "2026-12-28T11:37:44+08:00",
    "publishedAt": "2026-12-28T08:43:17+08:00",
    "mode": "正常出版",
-   "status": "已出版 · 无新增",
+   "status": "已出版 · 有新增",
    "log": {
     "slot": "2026-12-28-am",
-    "at": "2026-12-28T08:43:17+08:00",
-    "status": "已出版 · 无新增",
-    "mode": "正常出版",
-    "raw": 3306,
+    "at": "2026-12-28T11:37:44+08:00",
+    "status": "已出版 · 有新增",
+    "mode": "V1.2 补充采集",
+    "raw": 4468,
     "invalid": 0,
-    "parsed": 3306,
-    "expired": 2610,
+    "parsed": 4316,
+    "expired": 3678,
     "future": 0,
-    "recent": 696,
-    "keywordRejected": 483,
-    "ruleRejected": 191,
+    "recent": 630,
+    "keywordRejected": 349,
+    "ruleRejected": 256,
     "editErrors": 0,
-    "valid": 22,
-    "duplicates": 22,
-    "merged": 0,
+    "valid": 25,
+    "duplicates": 16,
+    "merged": 4,
     "limited": 0,
-    "added": 0,
-    "fresh": 0,
-    "supplement": 0,
-    "printed": 0,
-    "failed": 1
+    "added": 5,
+    "fresh": 1,
+    "supplement": 4,
+    "printed": 5,
+    "failed": 34
+   },
+   "checks": [
+    {
+     "name": "weibo · 1885071285",
+     "url": "https://weibo.com/u/1885071285",
+     "error": "未能核查 · 访客验证或跨域跳转",
+     "note": null,
+     "count": 0,
+     "mode": "A"
+    },
+    {
+     "name": "weibo · 1935396210",
+     "url": "https://weibo.com/u/1935396210",
+     "error": "未能核查 · 访客验证或跨域跳转",
+     "note": null,
+     "count": 0,
+     "mode": "A"
+    }
+   ],
+   "coverage": {
+    "电竞": 4,
+    "SM": 12,
+    "Social Watch": 2
    }
   },
   {
@@ -961,7 +1124,40 @@
   }
  ],
  "failed": [
-  "Toyark"
+  "aespa · YouTube",
+  "NCT 127 · YouTube",
+  "King Gnu official YouTube channel · YouTube",
+  "Drake · YouTube",
+  "Hot Toys Official · YouTube",
+  "INART Official · YouTube",
+  "Star Wars · YouTube",
+  "Marvel Entertainment · YouTube",
+  "Apple TV · YouTube",
+  "NARUTO / BORUTO Official Channel · YouTube",
+  "SHONEN JUMP CHANNEL OFFICIAL · YouTube",
+  "LCK · YouTube",
+  "젠지 이스포츠 Gen.G Esports · YouTube",
+  "LEGO · YouTube",
+  "Adobe · YouTube",
+  "Autodesk · YouTube",
+  "Runway · YouTube",
+  "Stability AI · YouTube",
+  "TVXQ! · YouTube",
+  "SUPER JUNIOR · YouTube",
+  "GIRLS' GENERATION · YouTube",
+  "SHINee · YouTube",
+  "EXO · YouTube",
+  "Red Velvet · YouTube",
+  "NCT · YouTube",
+  "NCT DREAM · YouTube",
+  "NCT WISH · YouTube",
+  "RIIZE · YouTube",
+  "Hearts2Hearts · YouTube",
+  "TAEYEON Official · YouTube",
+  "LoL Esports · YouTube",
+  "LPL · YouTube",
+  "weibo · 1885071285",
+  "weibo · 1935396210"
  ],
- "total": 49
+ "total": 99
 }

@@ -7,7 +7,9 @@
   "Hot Toys / INART / ROCKETOYS": "前两者采用品牌频道和 INART 博客。ROCKETOYS 未核实可稳定订阅的品牌账号，以 Toyark 对应报道补充，保留媒体标签。",
   "King Gnu / aespa / NCT 127": "Sony Music、aespa 日本及 NCT 日本官网、艺人频道。Soompi 为补充。",
   "Drake / Kanye West / Kendrick Lamar": "艺人 YouTube 频道。频道无新稿时不从娱乐聚合补位。",
-  "Chovy / Gen.G": "Gen.G 博客、战队与 LCK 官方频道。无公开赛果依据不推断胜负。",
+  "Chovy / Gen.G": "Gen.G、LCK、LPL、LoL Esports 与 Games of Legends。积分与赛程仅采用有明确依据的公开数据，阶段不明不刊比分。",
   "人工智能与建筑设计": "OpenAI、Google AI、NVIDIA、Blender 官网及 Anthropic、Runway、Google DeepMind、Autodesk、Adobe、Stability AI 频道。IT之家补充。微软及其他厂商暂未单独订阅。",
-  "中国 / 美国 / 国际": "联合国新闻仅代表机构发布；BBC 中文与德国之声为媒体来源。没有多方证据时不作独立事实认定。"
+  "中国 / 美国 / 国际": "联合国新闻仅代表机构发布；BBC 中文与德国之声为媒体来源。没有多方证据时不作独立事实认定。",
+  "SM Entertainment": "公司新闻室、公司公告、SMTOWN 日本、官方艺人频道与 Soompi 专题。识别名单是官网快照，不用于推断个人合约。",
+  "Social Watch": "仅核查所配置账号的公开页面。访客验证或无可解析的公开原帖时标记未能核查，无授权不读取受限内容。"
 }

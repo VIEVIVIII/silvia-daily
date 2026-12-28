@@ -27,6 +27,7 @@ jobs:
       - name: Test collection logic
         run: |
           python3 -m unittest
+          node --check docs/preferences.js
           node --check docs/app.js
           node --check docs/sw.js
       - name: Collect morning or evening edition

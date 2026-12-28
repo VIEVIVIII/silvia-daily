@@ -15,7 +15,14 @@ from threading import Semaphore
 TZ = dt.timezone(dt.timedelta(hours=8))
 ROOT = Path(__file__).parent
 SOURCES = json.loads((ROOT/'sources.json').read_text('utf8'))
+SOURCES+=json.loads((ROOT/'extended.json').read_text('utf8'))
+for account in json.loads((ROOT/'social.json').read_text('utf8')):
+    if account.get('enabled',True):
+        SOURCES.append(dict(account,name=account['platform']+' · '+account['account'],category='Social Watch',tier='personal',parser='social'))
+from sports import feeds as game_feeds
+SOURCES+=game_feeds(dt.datetime.now(TZ).year)
 YT = Semaphore(2)
+MEDIA = Semaphore(2)
 
 def clean(value):
     return ' '.join(html.unescape(re.sub('<[^>]*>', ' ', value or '')).split())
@@ -30,7 +37,7 @@ class LocalRedirect(http.HTTPRedirectHandler):
         return super().redirect_request(req,fp,code,msg,headers,newurl)
 
 def get(link):
-    req=http.Request(link,headers={'User-Agent':'SilviaDaily/1.1 RSS reader'})
+    req=http.Request(link,headers={'User-Agent':'SilviaDaily/1.2 RSS reader'})
     with http.build_opener(LocalRedirect).open(req,timeout=12) as r:
         if r.peek(2)[:2]==b'\x1f\x8b':
             stream=gzip.GzipFile(fileobj=r)
@@ -41,7 +48,27 @@ def get(link):
 
 def entries(s, body):
     kind,base=s['parser'],s['url']
-    if kind=='sony':
+    if kind=='riotnews':
+        data=json.loads(body.split('id="__NEXT_DATA__" type="application/json">',1)[1].split('</script>',1)[0])
+        def walk(d):
+            if isinstance(d,dict):
+                if 'publishedAt' in d and 'title' in d:
+                    link=(d.get('action') or {}).get('payload',{}).get('url')
+                    if link:
+                        yield d['publishedAt'],d['title'],(d.get('description') or {}).get('body',''),url.urljoin(base,link)
+                for v in d.values():yield from walk(v)
+            elif isinstance(d,list):
+                for v in d:yield from walk(v)
+        yield from walk(data)
+    elif kind=='smjp':
+        for link,date,title in re.findall(r'<a class="card-news" href="([^"]+)">.*?card-news__date">([\d.]+).*?card-news__title">(.*?)</p>',body,re.S):
+            yield dt.datetime.strptime(date,'%Y.%m.%d').date().isoformat(),title,'',url.urljoin(base,link)
+    elif kind=='soompi':
+        for item in re.findall('<item>(.*?)</item>',body,re.S):
+            def part(tag):
+                return item.partition('<'+tag+'>')[2].partition('</'+tag+'>')[0].replace('<![CDATA[','').replace(']]>','')
+            yield part('pubDate'),part('title'),part('description'),part('link')
+    elif kind=='sony':
         data=json.loads(body.split('(',1)[1].rsplit(')',1)[0])
         for a in data['items']['articles']:
             yield a['date'],a['title'],a['article'],'https://www.sonymusic.co.jp/artist/kinggnu/info/'+str(int(a['id']))
@@ -93,7 +120,16 @@ def read(s,now):
     report=dict(name=s['name'],tier=s['tier'],category=s['category'],parser=s['parser'],url=s['url'],recent=0,parsed=0,rawCount=0,invalid=0,expired=0,future=0,undatedTime=0)
     rows=[]
     try:
-        if s['parser']=='youtube':
+        if s['parser']=='social':
+            from social import collect_account
+            return collect_account(s,now,get,report)
+        if s['parser'] in ('riot','gol'):
+            from sports import collect_games
+            return collect_games(s,now,get,report)
+        if s['parser']=='soompi':
+            with MEDIA:
+                raw=get(s['url'])
+        elif s['parser']=='youtube':
             with YT:
                 raw=get(s['url'])
         else:
@@ -134,6 +170,10 @@ def read(s,now):
             report['error']='无可验证日期和同域链接'
     except Exception as exc:
         report['error']=reason(exc)
+        if s['parser']=='social':
+            if '跨域跳转' in report['error'] and s['platform']=='weibo':
+                report['error']='访客验证或跨域跳转'
+            report['error']='未能核查 · '+report['error']
     report['recent']=len(rows)
     report['state']='失败' if report.get('error') else '七日无有效条目' if not rows else '有候选'
     return rows,report

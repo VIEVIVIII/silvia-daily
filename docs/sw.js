@@ -1,7 +1,7 @@
-const cacheName='silvia-daily-v1.1.1'
-const files=['./','index.html','paper.css','app.js','app.webmanifest','news.json','sources.json','180.png','192.png','512.png']
+const cacheName='silvia-daily-v1.2'
+const files=['./','index.html','paper.css','preferences.js','app.js','app.webmanifest','news.json','sources.json','180.png','192.png','512.png']
 self.oninstall=e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(files.map(f=>new Request(new URL(f,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting()))
-self.onactivate=e=>e.waitUntil(Promise.all([self.clients.claim(),caches.delete('silvia-daily-v1'),caches.delete('silvia-daily-v1.1')]))
+self.onactivate=e=>e.waitUntil(Promise.all([self.clients.claim(),caches.delete('silvia-daily-v1'),caches.delete('silvia-daily-v1.1'),caches.delete('silvia-daily-v1.1.1')]))
 self.onfetch=e=>{
   if(!files.some(f=>new URL(f,self.registration.scope).href===e.request.url))return
   e.respondWith((async()=>{

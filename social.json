@@ -1,0 +1,18 @@
+[
+  {
+    "platform": "weibo",
+    "account": "1885071285",
+    "url": "https://weibo.com/u/1885071285",
+    "mode": "A",
+    "keywords": [],
+    "enabled": true
+  },
+  {
+    "platform": "weibo",
+    "account": "1935396210",
+    "url": "https://weibo.com/u/1935396210",
+    "mode": "A",
+    "keywords": [],
+    "enabled": true
+  }
+]

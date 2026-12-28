@@ -1,4 +1,4 @@
-# Silvia Daily. · V1.1.1 · 独立出版
+# Silvia Daily. · V1.2 · Extended Coverage
 
 [阅读报纸](https://vieviviii.github.io/silvia-daily/) · [采集记录](docs/sources.json) · [白名单](sources.json) · [覆盖与缺口](coverage.json)
 
@@ -38,3 +38,13 @@ python -m http.server 8080 --directory docs
 工作流先运行 python collect.py fetch，再独立运行 python collect.py publish，两个命令后均需传入同一临时 JSON 文件路径。采集超时或没有生成文件时仍出版并记录异常，部署后将工作流标为失败。公开日志仅保留统计。执行 python collect.py 可在本地一次运行完整流程。
 
 2026-12-27 晚报的原始漏发记录见提交 b4af136。旧版仅记录通过基本解析的条数、近七日条数和编辑命中数，无法把关键词和编辑规则的历史排除数单独还原。补发使用重新获取的订阅和实际采集时间。
+## V1.2 Extended Coverage
+
+采集器保留 V1.1.1 的 sources.json。extended.json 保存 SM 官方及媒体频道、Riot 公告等增量来源。artists.json 的识别词来自 SM 官方艺人目录和编辑别名，包含团体、子团及成员，不能用来判定个人当前合约。desk.json 按原帖链接及标题指纹保存核对后的编译稿。演出、音乐、公开活动、合约与公司新闻先检查主体和事件，传闻仅选可信来源、有回应或核查线索的情况。未命中规则的内容不会自动发布。
+
+leagues.json 按赛季展开 Games of Legends 公开赛果页，需随赛季名称与赛制变化复查。另读 LoL Esports 公开日程快照，不使用私有接口。小组与常规赛用阶段系列胜负汇总，官方名次完整才比较排名变化。暂不推算同分判定或双败晋级。淘汰赛独立展示系列比分，未知阶段、资格赛与未完赛比赛不报比分。无官方时刻的比赛仅列比赛日。预告时间来自带时区的官方排期，显示北京时间。新增栏目单独收录，不占原有栏目限额。
+
+social.json 每项有 platform、account、url、enabled、mode 和 keywords。模式 A 收录所有可核查的新博文，B 匹配任一关键词，C 使用事件词筛选。新增平台在 social.py 的 ADAPTERS 注册。微博适配器仅解析无需登录即可取得的页面公开结构化原帖，若返回访客验证、无可核验的帖文或日期，将显示未能核查。只提供原帖及媒体入口，不下载用户头像或影片。当前公开网站会公开配置中的订阅账号与刊出的内容，请勿加入私人标记、登录凭据或秘密订阅。
+
+docs/preferences.js 使用本机配置独立管理字号、主题、报头、栏目，提供 exportProfile / importProfile 接口，不包含新闻、收藏或凭据。界面目前开放三档字号及深浅色。没有登录或跨设备同步。发布到同一站点的用户共享公开数据库。
+

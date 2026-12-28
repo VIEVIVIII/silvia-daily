@@ -1,0 +1,238 @@
+[
+  {
+    "name": "SMTOWN · YouTube",
+    "category": "SM",
+    "parser": "youtube",
+    "tier": "official",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCEf_Bc-KVd7onSeifS3py9g"
+  },
+  {
+    "name": "TVXQ! · YouTube",
+    "category": "SM",
+    "parser": "youtube",
+    "tier": "official",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6dXhxQtzjlEGauwEGtLuSw"
+  },
+  {
+    "name": "SUPER JUNIOR · YouTube",
+    "category": "SM",
+    "parser": "youtube",
+    "tier": "official",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCFipx49muiJ8-d2YsnLlNVw"
+  },
+  {
+    "name": "GIRLS' GENERATION · YouTube",
+    "category": "SM",
+    "parser": "youtube",
+    "tier": "official",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCPENYtHg4Xhmm6oX8zaQA7Q"
+  },
+  {
+    "name": "SHINee · YouTube",
+    "category": "SM",
+    "parser": "youtube",
+    "tier": "official",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCyPwRgc3gQGqhk6RoGS50Ug"
+  },
+  {
+    "name": "EXO · YouTube",
+    "category": "SM",
+    "parser": "youtube",
+    "tier": "official",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCzCedBCSSltI1TFd3bKyN6g"
+  },
+  {
+    "name": "Red Velvet · YouTube",
+    "category": "SM",
+    "parser": "youtube",
+    "tier": "official",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCk9GmdlDTBfgGRb7vXeRMoQ"
+  },
+  {
+    "name": "NCT · YouTube",
+    "category": "SM",
+    "parser": "youtube",
+    "tier": "official",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCwgtORdDtUKhpjE1VBv6XfA"
+  },
+  {
+    "name": "NCT DREAM · YouTube",
+    "category": "SM",
+    "parser": "youtube",
+    "tier": "official",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXURHJRGr4-EB3l87kcbElw"
+  },
+  {
+    "name": "WayV · YouTube",
+    "category": "SM",
+    "parser": "youtube",
+    "tier": "official",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC-ZHt5Zgadfx-B1CM63Lqew"
+  },
+  {
+    "name": "NCT WISH · YouTube",
+    "category": "SM",
+    "parser": "youtube",
+    "tier": "official",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCiZqWVAeChfqlom5ZPR3ZJA"
+  },
+  {
+    "name": "RIIZE · YouTube",
+    "category": "SM",
+    "parser": "youtube",
+    "tier": "official",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCdVD0MsYecQaIE5Ru-pOIQQ"
+  },
+  {
+    "name": "Hearts2Hearts · YouTube",
+    "category": "SM",
+    "parser": "youtube",
+    "tier": "official",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7Q3HUnJA3nvjZR2JeMn2Cw"
+  },
+  {
+    "name": "TAEYEON Official · YouTube",
+    "category": "SM",
+    "parser": "youtube",
+    "tier": "official",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCFPI8MI3zmzTlV4W-oSy-Ig"
+  },
+  {
+    "name": "LoL Esports · YouTube",
+    "category": "电竞",
+    "parser": "youtube",
+    "tier": "official",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCvqRdlKsE5Q8mf8YXbdIJLw"
+  },
+  {
+    "name": "LCK Global · YouTube",
+    "category": "电竞",
+    "parser": "youtube",
+    "tier": "official",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCKVlixycWmapnGQ_wht4cHQ"
+  },
+  {
+    "name": "LPL · YouTube",
+    "category": "电竞",
+    "parser": "youtube",
+    "tier": "official",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCaFMdq6QrAAEx5k2cLlZNPA"
+  },
+  {
+    "name": "SM 新闻室",
+    "category": "SM",
+    "parser": "rss",
+    "tier": "official",
+    "url": "https://www.smentertainment.com/newsroom/feed/"
+  },
+  {
+    "name": "SM 公司公告",
+    "category": "SM",
+    "parser": "rss",
+    "tier": "official",
+    "url": "https://www.smentertainment.com/en/feed/"
+  },
+  {
+    "name": "SMTOWN 日本",
+    "category": "SM",
+    "parser": "smjp",
+    "tier": "official",
+    "url": "https://smtown-official.jp/news/"
+  },
+  {
+    "name": "Soompi · sm-entertainment",
+    "category": "SM",
+    "parser": "soompi",
+    "tier": "media",
+    "url": "https://www.soompi.com/tag/sm-entertainment/feed"
+  },
+  {
+    "name": "Soompi · exo",
+    "category": "SM",
+    "parser": "soompi",
+    "tier": "media",
+    "url": "https://www.soompi.com/tag/exo/feed"
+  },
+  {
+    "name": "Soompi · nct",
+    "category": "SM",
+    "parser": "soompi",
+    "tier": "media",
+    "url": "https://www.soompi.com/tag/nct/feed"
+  },
+  {
+    "name": "Soompi · super-junior",
+    "category": "SM",
+    "parser": "soompi",
+    "tier": "media",
+    "url": "https://www.soompi.com/tag/super-junior/feed"
+  },
+  {
+    "name": "Soompi · red-velvet",
+    "category": "SM",
+    "parser": "soompi",
+    "tier": "media",
+    "url": "https://www.soompi.com/tag/red-velvet/feed"
+  },
+  {
+    "name": "Soompi · girls-generation",
+    "category": "SM",
+    "parser": "soompi",
+    "tier": "media",
+    "url": "https://www.soompi.com/tag/girls-generation/feed"
+  },
+  {
+    "name": "Soompi · shinee",
+    "category": "SM",
+    "parser": "soompi",
+    "tier": "media",
+    "url": "https://www.soompi.com/tag/shinee/feed"
+  },
+  {
+    "name": "Soompi · hearts2hearts",
+    "category": "SM",
+    "parser": "soompi",
+    "tier": "media",
+    "url": "https://www.soompi.com/tag/hearts2hearts/feed"
+  },
+  {
+    "name": "Soompi · aespa",
+    "category": "SM",
+    "parser": "soompi",
+    "tier": "media",
+    "url": "https://www.soompi.com/tag/aespa/feed"
+  },
+  {
+    "name": "Soompi · tvxq",
+    "category": "SM",
+    "parser": "soompi",
+    "tier": "media",
+    "url": "https://www.soompi.com/tag/tvxq/feed"
+  },
+  {
+    "name": "Soompi · wayv",
+    "category": "SM",
+    "parser": "soompi",
+    "tier": "media",
+    "url": "https://www.soompi.com/tag/wayv/feed"
+  },
+  {
+    "name": "Soompi · riize",
+    "category": "SM",
+    "parser": "soompi",
+    "tier": "media",
+    "url": "https://www.soompi.com/tag/riize/feed"
+  },
+  {
+    "name": "Riot · 英雄联盟赛事公告",
+    "category": "电竞",
+    "tier": "official",
+    "parser": "riotnews",
+    "url": "https://www.leagueoflegends.com/en-us/news/esports/",
+    "hosts": [
+      "lolesports.com",
+      "youtube.com",
+      "riotgames.com"
+    ]
+  }
+]

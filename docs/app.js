@@ -11,12 +11,9 @@ const dark=()=>document.documentElement.dataset.dark==='true'
 let saved=[],db={issues:[]},issue,category='全部',book=false,offline=false,missing=''
 try{
   saved=JSON.parse(localStorage.saved||'[]')
-  document.documentElement.dataset.dark=localStorage.dark??matchMedia('(prefers-color-scheme:dark)').matches
-}catch{}
-$('theme').onclick=()=>{
-  document.documentElement.dataset.dark=!dark()
-  try{localStorage.dark=dark()}catch{}
-}
+ }catch{}
+$('theme').onclick=()=>Preferences.update({dark:!dark()})
+$('reading').onchange=e=>Preferences.update({size:e.target.value})
 const same=(a,b)=>a.event&&b.event?a.event===b.event:a.url===b.url
 function label(id){return id.slice(0,10)+' · '+(id.endsWith('am')?'早报':'晚报')}
 function choose(i){
@@ -40,15 +37,15 @@ function link(parent,a,text){
   n.href=a.url;n.target='_blank';n.rel='noopener noreferrer'
 }
 function render(){
-  const rows=book?saved:issue?.items||[]
-  const list=rows.filter(a=>category==='全部'||category===a.category)
+  const rows=book?saved:(issue?.items||[]).filter(a=>Preferences.sections().includes(a.category))
+  const list=rows.filter(a=>category==='全部'||category===a.category||a.tags?.includes(category))
   $('date').textContent=issue?label(issue.id)+(issue.version?'':' · 旧版'):'北京时间'
   $('issues').value=db.issues.indexOf(issue)
   press($('archive'),!$('history').hidden);press($('saved'),book)
   for(const id of ['am','pm'])press($(id),!book&&!!issue?.id.endsWith(id))
   const nav=document.querySelector('nav')
   nav.replaceChildren()
-  for(const c of ['全部','世界','人工智能','银幕','漫画','联名','收藏','音乐','电竞']){
+  for(const c of ['全部',...Preferences.sections()]){
     const b=node(nav,'button',c==='收藏'?'模玩':c)
     press(b,c===category)
     b.onclick=()=>{category=c;render()}
@@ -56,11 +53,28 @@ function render(){
   const stale=db.checked&&Date.now()-Date.parse(db.checked)>13*3600000
   $('status').textContent=[missing,offline||!navigator.onLine?'离线或网络异常 · 使用缓存':'',
     stale?'更新可能延迟':'',db.checked?'最近采集 '+db.checked.slice(0,16).replace('T',' ')+' 北京时间':'未能取报，请联网刷新',
-    db.failed?.length?db.failed.length+'/'+db.total+' 路采集失败，详见记录':'',
+    db.failed?.length?db.failed.length+'/'+db.total+' 路未能核查，详见记录':'',
     !book&&issue?.log?issue.mode+' · '+(issue.status==='已出版 · 有新增'?'已出版':issue.status)+' · 新增 '+issue.log.fresh+' 篇 · 七日补充 '+issue.log.supplement+' 篇':'',
     !book&&issue?.start?'本期窗口 '+issue.start.slice(5,16).replace('T',' ')+' 至 '+issue.cutoff.slice(5,16).replace('T',' '):''].filter(Boolean).join('　·　')
   $('heading').textContent=book?'我的收藏':category==='全部'?'本期要闻':category==='收藏'?'模玩':category
   $('count').textContent=list.length+' 篇'
+  const accounts=$('accounts')
+  accounts.replaceChildren()
+  const social=!book&&category==='Social Watch'
+  const checks=issue?.checks||[]
+  if(social){
+    node(accounts,'p','博主个人动态 · 仅核查公开原帖')
+    for(const account of checks){
+      const line=node(accounts,'div')
+      link(line,account,account.name+' ↗')
+      node(line,'span','　'+(account.error||('已核查可见部分 · 匹配 '+account.count+' 条')))
+      if(account.note)node(line,'div',account.note)
+    }
+    if(!checks.length)node(accounts,'p','此期没有账号核查记录。')
+  }
+  if(!book&&!social&&issue?.coverage?.[category]){
+    node(accounts,'p','本栏目有 '+issue.coverage[category]+' 路信源未能核查，详见出版日志。')
+  }
   const box=$('stories');box.replaceChildren()
   list.forEach((a,i)=>{
     if(!book&&a.section==='supplement'&&list[i-1]?.section!=='supplement'){
@@ -71,7 +85,7 @@ function render(){
     item.dataset.section=a.section||'archive'
     const meta=node(item,'div');meta.className='meta'
     node(meta,'span',String(i+1).padStart(2,'0')+'　/　'+(a.category==='收藏'?'模玩':a.category))
-    node(meta,'span',(a.section==='supplement'?'七日补充 · ':a.section==='new'?'本期新增 · ':'')+(a.status?a.status+' · '+a.method:'V1.0 存档'))
+    node(meta,'span',(a.snapshot?'赛事快照 · ':a.section==='supplement'?'七日补充 · ':a.section==='new'?'本期新增 · ':'')+(a.status?a.status+' · '+a.method:'V1.0 存档'))
     const b=node(meta,'button')
     const has=saved.some(x=>same(x,a))
     press(b,has);b.setAttribute('aria-label',(has?'取消收藏':'收藏')+a.title)
@@ -81,6 +95,19 @@ function render(){
       try{localStorage.saved=JSON.stringify(next);saved=next;render()}catch{alert('本机存储不可用，收藏未更改')}
     }
     link(node(item,'h3'),a,a.title)
+    if(a.score){
+      const line=node(item,'div')
+      line.className='score'
+      node(line,'span',a.score.teams[0])
+      node(line,'b',a.score.wins.join(' : '))
+      node(line,'span',a.score.teams[1])
+      node(line,'small',a.score.round+' · '+a.date)
+    }
+    if(a.table){
+      const table=node(item,'ol')
+      table.className='standings'
+      a.table.forEach(row=>node(table,'li',row))
+    }
     if(a.summary)node(item,'p',a.summary)
     if(a.sources){
       const facts=Object.entries(a.facts||{})
@@ -89,7 +116,7 @@ function render(){
         facts.forEach(([k,v])=>{node(dl,'dt',k);node(dl,'dd',v)})
       }
       const box=node(item,'div');box.className='by'
-      node(box,'div',(a.published?'原发 '+a.published.slice(0,16).replace('T',' '):'最早来源 '+a.date)+'　·　采集 '+a.collected.slice(0,16).replace('T',' ')+' 北京时间')
+      node(box,'div',(a.snapshot?'赛事快照 '+a.date:a.league&&a.method==='赛事数据'?'比赛日 '+a.date:a.published?'原发 '+a.published.slice(0,16).replace('T',' '):'最早来源 '+a.date)+'　·　采集 '+a.collected.slice(0,16).replace('T',' ')+' 北京时间')
       a.sources.forEach(s=>{
         const line=node(box,'div')
         link(line,s,s.name+' ↗')
@@ -102,7 +129,9 @@ function render(){
     node(by,'span',a.date.slice(0,10)+'　')
     link(by,a,a.source+(a.via?' · 经 Google 新闻':'')+' ↗')
   })
-  $('end').textContent=list.length?'—　'+(book?'收藏已读完':'本期读毕')+'，谢谢阅读。　—':book?'这里暂无收藏。':issue&&!rows.length?(issue.status?.includes('采集不可用')?'本期已出版，采集未成功，无法判断是否有新增。':issue.status?.includes('未运行')?'本期已补建，原定采集未运行。':'本期已出版，没有符合收录条件的新消息。'):'本栏目暂无报道。'
+  $('end').textContent=list.length?'—　'+(book?'收藏已读完':'本期读毕')+'，谢谢阅读。　—':book?'这里暂无收藏。':issue&&!rows.length?(issue.status?.includes('部分未核查')?'本期已出版，已核查来源没有可刊登的新稿。':issue.status?.includes('采集不可用')?'本期已出版，采集未成功，无法判断是否有新增。':issue.status?.includes('未运行')?'本期已补建，原定采集未运行。':'本期已出版，没有符合收录条件的新消息。'):'本栏目暂无报道。'
+  if(!list.length&&social)$('end').textContent=!checks.length||checks.some(x=>x.error)?'核查不完整，无法确认是否有新博文。':'已核查的公开内容中没有新增匹配项。'
+  if(!list.length&&!book&&!social&&issue?.coverage?.[category])$('end').textContent='当前没有可刊登的稿件，部分信源未能核查。'
 }
 async function load(){
   try{
@@ -129,7 +158,7 @@ async function showAudit(){
     box.replaceChildren()
     node(box,'h4','出版日志')
     for(const h of audit.history.filter(x=>x.slot)){
-      const line=node(box,'p')
+      const line=node(box,'div')
       node(line,'strong',label(h.slot)+'　'+h.status+'　'+h.at.slice(11,16))
       node(line,'br')
       const detail=h.raw==null?'旧版未记录原始总数，关键词与编辑合计排除 '+h.combinedRejected:'读取 '+h.raw+' · 无效 '+h.invalid+' · 关键词排除 '+h.keywordRejected+' · 编辑排除 '+h.ruleRejected+' · 编辑错误 '+h.editErrors
@@ -141,9 +170,9 @@ async function showAudit(){
       }
     }
     node(box,'p','记录时间 '+audit.checked.slice(0,16).replace('T',' ')+' 北京时间。成功解析不代表有新稿。数字依次为读取、解析、七日内、合并前入选。')
-    for(const tier of ['official','media']){
+    for(const tier of ['official','media','personal']){
       const feeds=audit.feeds.filter(f=>f.tier===tier)
-      node(box,'h4',(tier==='official'?'官方发布渠道':'补充媒体')+' · '+feeds.filter(f=>!f.error).length+' / '+feeds.length)
+      node(box,'h4',(tier==='official'?'官方发布渠道':tier==='personal'?'博主订阅':'补充媒体')+' · '+feeds.filter(f=>!f.error).length+' / '+feeds.length)
       for(const f of feeds){
         const line=node(box,'div')
         link(line,f,f.name+' ↗')
@@ -162,8 +191,18 @@ async function showAudit(){
   }catch{box.textContent='暂时无法读取信源记录，请联网重试。'}
 }
 $('audit').ontoggle=()=>{if($('audit').open)showAudit()}
-if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})
+if('serviceWorker'in navigator){
+  const hadController=!!navigator.serviceWorker.controller
+  let reloading=false
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(hadController&&!reloading){reloading=true;location.reload()}
+  })
+  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&navigator.onLine)reg.update().catch(()=>{})})
+  }).catch(()=>{})
+}
 load()
 addEventListener('online',load)
 addEventListener('offline',render)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()})
+
