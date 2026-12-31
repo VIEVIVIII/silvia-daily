@@ -1,8 +1,154 @@
 {
  "version": "1.2",
- "checked": "2026-12-31T08:39:26+08:00",
- "slot": "2026-12-31-am",
+ "checked": "2026-12-31T20:44:14+08:00",
+ "slot": "2026-12-31-pm",
  "issues": [
+  {
+   "id": "2026-12-31-pm",
+   "version": "1.2",
+   "items": [
+    {
+     "title": "JAEHYUN 公布Tokyo巡演动态",
+     "summary": "据 NCT 日本 的公开消息，此次巡演动态涉及《JAEHYUN CONCERT NO.001 : STEREO in TOKYO》。",
+     "event": "210c0cb7fded526a2463ee7d",
+     "method": "规则整理",
+     "category": "SM",
+     "source": "NCT 日本",
+     "date": "2026-12-31",
+     "collected": "2026-12-31T20:44+08:00",
+     "published": null,
+     "url": "https://nct-jp.net/news/detail.php?id=1137991",
+     "status": "官方发布",
+     "sources": [
+      {
+       "name": "NCT 日本",
+       "url": "https://nct-jp.net/news/detail.php?id=1137991",
+       "date": "2026-12-31",
+       "published": null,
+       "image": null,
+       "status": "官方发布",
+       "collected": "2026-12-31T20:44+08:00"
+      }
+     ],
+     "section": "supplement"
+    }
+   ],
+   "start": "2026-12-31T08:39:26+08:00",
+   "cutoff": "2026-12-31T20:44:14+08:00",
+   "publishedAt": "2026-12-31T20:44:14+08:00",
+   "mode": "正常出版",
+   "status": "已出版 · 仅七日补充",
+   "checks": [
+    {
+     "name": "weibo · 1885071285",
+     "url": "https://weibo.com/u/1885071285",
+     "error": "未能核查 · 访客验证或跨域跳转",
+     "note": null,
+     "count": 0,
+     "mode": "A"
+    },
+    {
+     "name": "weibo · 1935396210",
+     "url": "https://weibo.com/u/1935396210",
+     "error": "未能核查 · 访客验证或跨域跳转",
+     "note": null,
+     "count": 0,
+     "mode": "A"
+    },
+    {
+     "name": "youtube · The Figure Hideout",
+     "url": "https://www.youtube.com/channel/UC1XXc1NF9-wnDpkO82tWJ9g",
+     "error": null,
+     "note": "仅覆盖 YouTube 订阅源中的公开视频和 Shorts",
+     "count": 4,
+     "mode": "A"
+    }
+   ],
+   "concerts": {
+    "items": [
+     {
+      "artist": "Ari Hicks",
+      "city": "上海",
+      "venue": "星临天下 Star World",
+      "day": "2027-01-27",
+      "url": "https://www.livenation.cn/event/ari-hicks-everything-but-tour-2027-shanghai-tickets-edp1715957"
+     },
+     {
+      "artist": "Ari Hicks",
+      "city": "广州",
+      "venue": "SD Livehouse",
+      "day": "2027-01-29",
+      "url": "https://www.livenation.cn/event/ari-hicks-everything-but-tour-2027-guangzhou-tickets-edp1715960"
+     },
+     {
+      "artist": "Ari Hicks",
+      "city": "深圳",
+      "venue": "B10现场",
+      "day": "2027-01-30",
+      "url": "https://www.livenation.cn/event/ari-hicks-everything-but-tour-2027-shenzhen-tickets-edp1715962"
+     },
+     {
+      "artist": "Jeff Bernat",
+      "city": "上海",
+      "venue": "MODERN SKY LAB",
+      "day": "2027-02-25",
+      "url": "https://www.livenation.cn/event/jeff-bernat-luv-language-shanghai-tickets-edp1730703"
+     },
+     {
+      "artist": "Jeff Bernat",
+      "city": "广州",
+      "venue": "太空间Livehouse",
+      "day": "2027-02-27",
+      "url": "https://www.livenation.cn/event/jeff-bernat-luv-language-guangzhou-tickets-edp1730705"
+     },
+     {
+      "artist": "beabadoobee",
+      "city": "上海",
+      "venue": "回响之地 Music Park",
+      "day": "2027-04-07",
+      "url": "https://www.livenation.cn/event/beabadoobee-the-powerlines-tour-shanghai-tickets-edp1719268"
+     },
+     {
+      "artist": "Tori Kelly",
+      "city": "上海",
+      "venue": "GT·CH8 LIVE",
+      "day": "2027-06-12",
+      "url": "https://www.livenation.cn/event/tori-kelly-shanghai-shanghai-tickets-edp1731780"
+     }
+    ],
+    "note": null,
+    "at": "2026-12-31T20:44:14+08:00"
+   },
+   "coverage": {
+    "电竞": 0,
+    "SM": 0,
+    "Social Watch": 2
+   },
+   "log": {
+    "slot": "2026-12-31-pm",
+    "at": "2026-12-31T20:44:14+08:00",
+    "status": "已出版 · 仅七日补充",
+    "mode": "正常出版",
+    "raw": 5073,
+    "invalid": 201,
+    "parsed": 4872,
+    "expired": 4208,
+    "future": 0,
+    "recent": 657,
+    "keywordRejected": 296,
+    "ruleRejected": 339,
+    "editErrors": 0,
+    "valid": 22,
+    "duplicates": 21,
+    "merged": 0,
+    "limited": 0,
+    "added": 1,
+    "fresh": 0,
+    "supplement": 1,
+    "printed": 1,
+    "failed": 2
+   }
+  },
   {
    "id": "2026-12-31-am",
    "version": "1.2",
