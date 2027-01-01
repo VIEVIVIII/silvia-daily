@@ -1,8 +1,181 @@
 {
  "version": "1.2",
- "checked": "2026-12-31T20:44:14+08:00",
- "slot": "2026-12-31-pm",
+ "checked": "2027-01-01T08:44:02+08:00",
+ "slot": "2027-01-01-am",
  "issues": [
+  {
+   "id": "2027-01-01-am",
+   "version": "1.2",
+   "items": [
+    {
+     "event": "c4c5481f4c485fc636db61f9",
+     "author": "The Figure Hideout",
+     "title": "The Figure Hideout 发布《蜘蛛侠》开箱短视频",
+     "summary": "博主在 YouTube 分享了开箱短视频。视频原标题：BRO REALLY BECAME AN ACTION FIGURE💔💀",
+     "method": "频道订阅",
+     "category": "Social Watch",
+     "source": "youtube · The Figure Hideout",
+     "date": "2026-12-31",
+     "collected": "2027-01-01T08:44:02.015012+08:00",
+     "published": "2026-12-31T21:30:14+08:00",
+     "url": "https://www.youtube.com/shorts/lisPkjGFSWU",
+     "status": "个人动态",
+     "sources": [
+      {
+       "name": "youtube · The Figure Hideout",
+       "url": "https://www.youtube.com/shorts/lisPkjGFSWU",
+       "date": "2026-12-31",
+       "published": "2026-12-31T21:30:14+08:00",
+       "image": "https://i.ytimg.com/vi/lisPkjGFSWU/hqdefault.jpg",
+       "status": "个人动态",
+       "collected": "2027-01-01T08:44:02.015012+08:00"
+      }
+     ],
+     "section": "new"
+    },
+    {
+     "event": "87480ab493b0a4d8dfd77505",
+     "title": "联合国人权高专就停火问题敦促采取行动",
+     "summary": "据联合国新闻报道，联合国人权高专提出的具体内容是俄乌双方全面遵守新年停火协议。",
+     "facts": {},
+     "published": "2026-12-31T20:00:00+08:00",
+     "category": "世界",
+     "method": "规则整理",
+     "date": "2026-12-31",
+     "collected": "2027-01-01T08:44+08:00",
+     "source": "联合国新闻",
+     "url": "https://news.un.org/feed/view/zh/story/2026/12/1143438",
+     "status": "官方发布",
+     "sources": [
+      {
+       "published": "2026-12-31T20:00:00+08:00",
+       "name": "联合国新闻",
+       "image": null,
+       "url": "https://news.un.org/feed/view/zh/story/2026/12/1143438",
+       "date": "2026-12-31",
+       "status": "官方发布",
+       "collected": "2027-01-01T08:44+08:00"
+      }
+     ],
+     "section": "supplement"
+    }
+   ],
+   "start": "2026-12-31T20:44:14+08:00",
+   "cutoff": "2027-01-01T08:44:02+08:00",
+   "publishedAt": "2027-01-01T08:44:02+08:00",
+   "mode": "正常出版",
+   "status": "已出版 · 有新增",
+   "checks": [
+    {
+     "name": "weibo · 1885071285",
+     "url": "https://weibo.com/u/1885071285",
+     "error": "未能核查 · 访客验证或跨域跳转",
+     "note": null,
+     "count": 0,
+     "mode": "A"
+    },
+    {
+     "name": "weibo · 1935396210",
+     "url": "https://weibo.com/u/1935396210",
+     "error": "未能核查 · 访客验证或跨域跳转",
+     "note": null,
+     "count": 0,
+     "mode": "A"
+    },
+    {
+     "name": "youtube · The Figure Hideout",
+     "url": "https://www.youtube.com/channel/UC1XXc1NF9-wnDpkO82tWJ9g",
+     "error": null,
+     "note": "仅覆盖 YouTube 订阅源中的公开视频和 Shorts",
+     "count": 5,
+     "mode": "A"
+    }
+   ],
+   "concerts": {
+    "items": [
+     {
+      "artist": "Ari Hicks",
+      "city": "上海",
+      "venue": "星临天下 Star World",
+      "day": "2027-01-27",
+      "url": "https://www.livenation.cn/event/ari-hicks-everything-but-tour-2027-shanghai-tickets-edp1715957"
+     },
+     {
+      "artist": "Ari Hicks",
+      "city": "广州",
+      "venue": "SD Livehouse",
+      "day": "2027-01-29",
+      "url": "https://www.livenation.cn/event/ari-hicks-everything-but-tour-2027-guangzhou-tickets-edp1715960"
+     },
+     {
+      "artist": "Ari Hicks",
+      "city": "深圳",
+      "venue": "B10现场",
+      "day": "2027-01-30",
+      "url": "https://www.livenation.cn/event/ari-hicks-everything-but-tour-2027-shenzhen-tickets-edp1715962"
+     },
+     {
+      "artist": "Jeff Bernat",
+      "city": "上海",
+      "venue": "MODERN SKY LAB",
+      "day": "2027-02-25",
+      "url": "https://www.livenation.cn/event/jeff-bernat-luv-language-shanghai-tickets-edp1730703"
+     },
+     {
+      "artist": "Jeff Bernat",
+      "city": "广州",
+      "venue": "太空间Livehouse",
+      "day": "2027-02-27",
+      "url": "https://www.livenation.cn/event/jeff-bernat-luv-language-guangzhou-tickets-edp1730705"
+     },
+     {
+      "artist": "beabadoobee",
+      "city": "上海",
+      "venue": "回响之地 Music Park",
+      "day": "2027-04-07",
+      "url": "https://www.livenation.cn/event/beabadoobee-the-powerlines-tour-shanghai-tickets-edp1719268"
+     },
+     {
+      "artist": "Tori Kelly",
+      "city": "上海",
+      "venue": "GT·CH8 LIVE",
+      "day": "2027-06-12",
+      "url": "https://www.livenation.cn/event/tori-kelly-shanghai-shanghai-tickets-edp1731780"
+     }
+    ],
+    "note": null,
+    "at": "2027-01-01T08:44:02+08:00"
+   },
+   "coverage": {
+    "电竞": 16,
+    "SM": 0,
+    "Social Watch": 2
+   },
+   "log": {
+    "slot": "2027-01-01-am",
+    "at": "2027-01-01T08:44:02+08:00",
+    "status": "已出版 · 有新增",
+    "mode": "正常出版",
+    "raw": 4601,
+    "invalid": 201,
+    "parsed": 4400,
+    "expired": 3713,
+    "future": 0,
+    "recent": 680,
+    "keywordRejected": 308,
+    "ruleRejected": 352,
+    "editErrors": 0,
+    "valid": 20,
+    "duplicates": 18,
+    "merged": 0,
+    "limited": 0,
+    "added": 2,
+    "fresh": 1,
+    "supplement": 1,
+    "printed": 2,
+    "failed": 18
+   }
+  },
   {
    "id": "2026-12-31-pm",
    "version": "1.2",
@@ -2392,7 +2565,23 @@
  ],
  "failed": [
   "weibo · 1885071285",
-  "weibo · 1935396210"
+  "weibo · 1935396210",
+  "LoL Esports · 赛程与排名",
+  "GOL · LCK Cup 2027",
+  "GOL · LCK 2027 Rounds 1-2",
+  "GOL · LCK 2027 Road to MSI",
+  "GOL · LCK 2027 Rounds 3-4",
+  "GOL · LCK 2027 Season Play-In",
+  "GOL · LCK 2027 Season Playoffs",
+  "GOL · LPL 2027 Split 1",
+  "GOL · LPL 2027 Split 1 Playoffs",
+  "GOL · LPL 2027 Split 2",
+  "GOL · LPL 2027 Split 2 Playoffs",
+  "GOL · LPL 2027 Split 3",
+  "GOL · LPL 2027 Grand Finals",
+  "GOL · LPL 2027 Regional Finals",
+  "GOL · 2027 First Stand",
+  "GOL · MSI 2027"
  ],
  "total": 102
 }
