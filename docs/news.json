@@ -1,8 +1,154 @@
 {
  "version": "1.2",
- "checked": "2027-01-02T08:40:38+08:00",
- "slot": "2027-01-02-am",
+ "checked": "2027-01-02T20:35:32+08:00",
+ "slot": "2027-01-02-pm",
  "issues": [
+  {
+   "id": "2027-01-02-pm",
+   "version": "1.2",
+   "items": [
+    {
+     "title": "JIWOO 公布Kobe巡演动态",
+     "summary": "据 Hearts2Hearts 的公开消息，此次巡演动态涉及地点 Kobe。",
+     "event": "4d68ff36e69eafeab99c8d1f",
+     "method": "规则整理",
+     "category": "SM",
+     "source": "Hearts2Hearts · YouTube",
+     "date": "2027-01-02",
+     "collected": "2027-01-02T20:35+08:00",
+     "published": "2027-01-02T19:00:09+08:00",
+     "url": "https://www.youtube.com/watch?v=E_2t0R3SzuY",
+     "status": "官方发布",
+     "sources": [
+      {
+       "name": "Hearts2Hearts · YouTube",
+       "url": "https://www.youtube.com/watch?v=E_2t0R3SzuY",
+       "date": "2027-01-02",
+       "published": "2027-01-02T19:00:09+08:00",
+       "image": "https://i2.ytimg.com/vi/E_2t0R3SzuY/hqdefault.jpg",
+       "status": "官方发布",
+       "collected": "2027-01-02T20:35+08:00"
+      }
+     ],
+     "section": "new"
+    }
+   ],
+   "start": "2027-01-02T08:40:38+08:00",
+   "cutoff": "2027-01-02T20:35:32+08:00",
+   "publishedAt": "2027-01-02T20:35:32+08:00",
+   "mode": "正常出版",
+   "status": "已出版 · 有新增",
+   "checks": [
+    {
+     "name": "weibo · 1885071285",
+     "url": "https://weibo.com/u/1885071285",
+     "error": "未能核查 · 访客验证或跨域跳转",
+     "note": null,
+     "count": 0,
+     "mode": "A"
+    },
+    {
+     "name": "weibo · 1935396210",
+     "url": "https://weibo.com/u/1935396210",
+     "error": "未能核查 · 访客验证或跨域跳转",
+     "note": null,
+     "count": 0,
+     "mode": "A"
+    },
+    {
+     "name": "youtube · The Figure Hideout",
+     "url": "https://www.youtube.com/channel/UC1XXc1NF9-wnDpkO82tWJ9g",
+     "error": null,
+     "note": "仅覆盖 YouTube 订阅源中的公开视频和 Shorts",
+     "count": 3,
+     "mode": "A"
+    }
+   ],
+   "concerts": {
+    "items": [
+     {
+      "artist": "Ari Hicks",
+      "city": "上海",
+      "venue": "星临天下 Star World",
+      "day": "2027-01-27",
+      "url": "https://www.livenation.cn/event/ari-hicks-everything-but-tour-2027-shanghai-tickets-edp1715957"
+     },
+     {
+      "artist": "Ari Hicks",
+      "city": "广州",
+      "venue": "SD Livehouse",
+      "day": "2027-01-29",
+      "url": "https://www.livenation.cn/event/ari-hicks-everything-but-tour-2027-guangzhou-tickets-edp1715960"
+     },
+     {
+      "artist": "Ari Hicks",
+      "city": "深圳",
+      "venue": "B10现场",
+      "day": "2027-01-30",
+      "url": "https://www.livenation.cn/event/ari-hicks-everything-but-tour-2027-shenzhen-tickets-edp1715962"
+     },
+     {
+      "artist": "Jeff Bernat",
+      "city": "上海",
+      "venue": "MODERN SKY LAB",
+      "day": "2027-02-25",
+      "url": "https://www.livenation.cn/event/jeff-bernat-luv-language-shanghai-tickets-edp1730703"
+     },
+     {
+      "artist": "Jeff Bernat",
+      "city": "广州",
+      "venue": "太空间Livehouse",
+      "day": "2027-02-27",
+      "url": "https://www.livenation.cn/event/jeff-bernat-luv-language-guangzhou-tickets-edp1730705"
+     },
+     {
+      "artist": "beabadoobee",
+      "city": "上海",
+      "venue": "回响之地 Music Park",
+      "day": "2027-04-07",
+      "url": "https://www.livenation.cn/event/beabadoobee-the-powerlines-tour-shanghai-tickets-edp1719268"
+     },
+     {
+      "artist": "Tori Kelly",
+      "city": "上海",
+      "venue": "GT·CH8 LIVE",
+      "day": "2027-06-12",
+      "url": "https://www.livenation.cn/event/tori-kelly-shanghai-shanghai-tickets-edp1731780"
+     }
+    ],
+    "note": null,
+    "at": "2027-01-02T20:35:32+08:00"
+   },
+   "coverage": {
+    "电竞": 16,
+    "SM": 0,
+    "Social Watch": 2
+   },
+   "log": {
+    "slot": "2027-01-02-pm",
+    "at": "2027-01-02T20:35:32+08:00",
+    "status": "已出版 · 有新增",
+    "mode": "正常出版",
+    "raw": 4623,
+    "invalid": 201,
+    "parsed": 4422,
+    "expired": 3727,
+    "future": 0,
+    "recent": 688,
+    "keywordRejected": 316,
+    "ruleRejected": 355,
+    "editErrors": 0,
+    "valid": 17,
+    "duplicates": 16,
+    "merged": 0,
+    "limited": 0,
+    "added": 1,
+    "fresh": 1,
+    "supplement": 0,
+    "printed": 1,
+    "failed": 18
+   }
+  },
   {
    "id": "2027-01-02-am",
    "version": "1.2",
